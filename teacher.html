@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оқытушы панелі — QR-код жүйесі</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #ecfdf5 100%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --primary: #4f46e5;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --success-bg: #dcfce7;
+            --success-text: #15803d;
+            --warning-bg: #fef3c7;
+            --warning-text: #b45309;
+            --absent-bg: #fee2e2;
+            --absent-text: #b91c1c;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            margin: 0;
+            padding: 28px 16px;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .brand-pill {
+            background: rgba(99, 102, 241, 0.25);
+            color: #a5b4fc;
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .nav-bar a {
+            color: #fff;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .nav-bar a:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        h2 {
+            margin: 0 0 20px 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            color: var(--text-main);
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        .hint {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            line-height: 1.45;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), #6366f1);
+            color: #fff;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 16px -4px rgba(79, 70, 229, 0.35);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 20px -4px rgba(79, 70, 229, 0.42);
+        }
+
+        button.danger {
+            background: linear-gradient(135deg, var(--danger), #f43f5e);
+            box-shadow: 0 8px 16px -4px rgba(239, 68, 68, 0.3);
+            margin-top: 12px;
+        }
+
+        button.danger:hover {
+            background: linear-gradient(135deg, var(--danger-hover), #e11d48);
+        }
+
+        button.secondary {
+            background: #f1f5f9;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        button.secondary:hover {
+            background: #e2e8f0;
+            box-shadow: none;
+        }
+
+        #qrSection {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin: 14px auto 18px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.15);
+            max-width: 270px;
+            min-height: 250px;
+        }
+
+        #qrcode img, #qrcode canvas {
+            border-radius: 8px;
+            max-width: 210px;
+            height: auto;
+        }
+
+        .timer-box {
+            text-align: center;
+            font-weight: 700;
+            color: var(--danger);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .token-display {
+            text-align: center;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 14px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 18px;
+            word-break: break-all;
+        }
+
+        .token-display a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .token-display a:hover {
+            text-decoration: underline;
+        }
+
+        .journal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .stats-row { grid-template-columns: 1fr; }
+        }
+
+        .stat-box {
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .stat-box span:last-child {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .stat-present { border-left: 4px solid #15803d; }
+        .stat-late { border-left: 4px solid #b45309; }
+        .stat-absent { border-left: 4px solid #b91c1c; }
+
+        .manual-absent-box {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr auto;
+            gap: 10px;
+            margin-bottom: 18px;
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 700px) {
+            .manual-absent-box { grid-template-columns: 1fr; }
+        }
+
+        .status-select {
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            width: auto;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .badge.present {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .badge.late {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+        }
+
+        .badge.absent {
+            background: var(--absent-bg);
+            color: var(--absent-text);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="nav-bar">
+        <div class="brand">
+            <span>👨‍🏫 ОҚЫТУШЫ ПАНЕЛІ</span>
+            <span class="brand-pill">08:00 – 13:15 • 5m QR</span>
+        </div>
+        <a href="student.html" target="_blank">Студент беті ↗</a>
+    </div>
+
+    <div class="card">
+        <h2>⚡ Сабақты басқару және QR-код (08:00 – 13:15)</h2>
+
+        <div class="form-group">
+            <label>Пәнді таңдаңыз</label>
+            <select id="subjectSelect">
+                <option value="Веб-бағдарламалау">Веб-бағдарламалау (Дәріс)</option>
+                <option value="Деректер қоры">Деректер қоры (Зертханалық)</option>
+                <option value="Алгоритмдер және деректер құрылымы">Алгоритмдер (Практика)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Сервер мекенжайы (IP + порт)</label>
+            <input type="text" id="customBaseUrl" placeholder="Мысалы: http://192.168.1.50:5500">
+            <div class="hint">Сабақ <strong>08:00</strong>-де басталып, <strong>13:15</strong>-те бітеді. 08:00-ден кейін тіркелсе — <strong>«Кешікті»</strong>, ал 13:15-тен асса — тіркеу жабылады.</div>
+        </div>
+
+        <button type="button" onclick="startSession()">Сабақты бастау / QR-код жасау</button>
+
+        <div id="qrSection" style="display:none;">
+            <div id="qrcode"></div>
+            <div class="timer-box">⏳ Код жаңаруына қалды: <span id="countdown">05:00</span></div>
+            <div class="token-display">
+                Токен: <strong id="currentTokenText">---</strong><br>
+                <small style="font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--text-muted);">
+                    Сілтеме: <a id="qrDirectLink" href="#" target="_blank">---</a>
+                </small>
+            </div>
+            <button type="button" class="danger" onclick="stopSession()">Сабақты аяқтау</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="journal-header">
+            <h2 style="margin:0;">📋 Сабаққа қатысу журналы</h2>
+            <div class="header-actions">
+                <button type="button" class="secondary" style="width: auto; padding: 9px 14px; margin:0; font-size: 13.5px;" onclick="resetDefaultStudents()">Тізімді қалпына келтіру</button>
+                <button type="button" class="danger" style="width: auto; padding: 9px 16px; margin:0; font-size: 13.5px;" onclick="clearJournal()">Журналды тазалау</button>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box stat-present">
+                <span>✅ Қатысты</span>
+                <span id="countPresent">0</span>
+            </div>
+            <div class="stat-box stat-late">
+                <span>🕒 Кешікті</span>
+                <span id="countLate">0</span>
+            </div>
+            <div class="stat-box stat-absent">
+                <span>❌ Келмеді</span>
+                <span id="countAbsent">0</span>
+            </div>
+        </div>
+
+        <div class="manual-absent-box">
+            <input type="text" id="absentStudentId" placeholder="Студент ID (мыс: STU-109)">
+            <input type="text" id="absentStudentName" placeholder="Студенттің аты-жөні">
+            <button type="button" class="danger" style="width: auto; margin: 0; padding: 11px 16px;" onclick="addAbsentStudent()">
+                + Келмеді деп белгілеу
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Студент ID</th>
+                        <th>Аты-жөні</th>
+                        <th>Пән</th>
+                        <th>Уақыты</th>
+                        <th>Мәртебесі</th>
+                        <th>Өзгерту</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
