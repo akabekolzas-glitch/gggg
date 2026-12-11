@@ -91,4 +91,1232 @@
 
     .topbar__inner {
       max-width: 1200px;
-      margin:
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand__logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .brand__title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand__sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .clock-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .clock-box__time {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge--ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge--warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge--info { background: var(--info-bg); color: var(--info-text); }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 20px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Sim bar */
+    .sim-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .sim-bar__label {
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover, .chip-btn.is-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Cards & Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card__title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .card__desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .input-control:focus, .select-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .group-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .selected-summary {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .recent-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .recent-box__title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn--primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn--primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn--secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn--secondary:hover {
+      border-color: #94a3b8;
+    }
+
+    .rule-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .rule-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 14px;
+    }
+
+    /* QR section */
+    .qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0;
+    }
+
+    .qr-wrap canvas {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* KPIs & Table */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi__num {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .kpi__label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .schedule-row.is-current {
+      background: var(--info-bg);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .kpis { grid-template-columns: 1fr; }
+      .clock-box__time { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <div class="brand__logo">SQ</div>
+        <div>
+          <h1 class="brand__title">SmartQR Attend Pro</h1>
+          <p class="brand__sub">Сабақ уақыты: 08:00 – 13:15 • 3 топ (75 студент)</p>
+        </div>
+      </div>
+
+      <div class="clock-box">
+        <span id="live-clock" class="clock-box__time">--:--</span>
+        <span id="period-badge" class="badge badge--info">Тексерілуде...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Бөлімдер">
+      <button type="button" class="tab-btn is-active" data-tab="student">Студент беті</button>
+      <button type="button" class="tab-btn" data-tab="journal">Мұғалім беті</button>
+      <button type="button" class="tab-btn" data-tab="qr">QR-код экраны</button>
+      <button type="button" class="tab-btn" data-tab="schedule">Кесте (08:00–13:15)</button>
+    </nav>
+
+    <div class="sim-bar">
+      <span class="sim-bar__label">Уақыт симуляторы:</span>
+      <button type="button" class="chip-btn is-active" data-sim="live">Нақты уақыт</button>
+      <button type="button" class="chip-btn" data-sim="08:05">08:05 (Келді)</button>
+      <button type="button" class="chip-btn" data-sim="08:20">08:20 (Кешікті)</button>
+      <button type="button" class="chip-btn" data-sim="10:00">10:00 (2-пар)</button>
+      <button type="button" class="chip-btn" data-sim="13:30">13:30 (Аяқталды)</button>
+    </div>
+
+    <!-- 1. Студент беті -->
+    <section id="panel-student" class="tab-panel">
+      <div class="grid-2">
+        <div id="student-register-card" class="card">
+          <h2 class="card__title">Студентті тіркеу</h2>
+          <p class="card__desc">Аты-жөніңізді таңдап, «Тіркелу» батырмасын басыңыз.</p>
+
+          <div class="group-pills" id="student-group-filters">
+            <button type="button" class="chip-btn is-active" data-group="ALL">Барлық топ (75)</button>
+            <button type="button" class="chip-btn" data-group="CS-26-01">CS-26-01 (25)</button>
+            <button type="button" class="chip-btn" data-group="CS-26-02">CS-26-02 (25)</button>
+            <button type="button" class="chip-btn" data-group="CS-26-03">CS-26-03 (25)</button>
+          </div>
+
+          <div class="field-group search-field-group">
+            <label for="student-search" class="field-label">Іздеу</label>
+            <input id="student-search" class="input-control" type="search" placeholder="Аты-жөні немесе ID..." />
+          </div>
+
+          <div class="field-group">
+            <label for="student-select" class="field-label">Студент</label>
+            <select id="student-select" class="select-control" aria-label="Студентті таңдау"></select>
+          </div>
+
+          <div class="selected-summary">
+            <div>
+              <strong id="selected-name">—</strong>
+              <div id="selected-meta" style="font-size:13px;color:var(--muted);">ID: — • Топ: —</div>
+            </div>
+            <button type="button" id="confirm-attendance" class="btn btn--primary" disabled>Тіркелу</button>
+          </div>
+
+          <div class="recent-box">
+            <div class="recent-box__title">Соңғы тіркелгендер</div>
+            <div id="recent-registered-list">
+              <div style="font-size:13px;color:var(--muted);">Әзірге жазбалар жоқ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rules-col">
+          <h2 class="card__title">Ағымдағы кезең және ереже</h2>
+          <p id="current-period-summary" class="card__desc">Кесте ережесі бойынша автоматты тексеру жүреді.</p>
+
+          <ul class="rule-list">
+            <li class="rule-box">
+              <span class="badge badge--ok">Келгені</span>
+              <div style="margin-top:6px;">Әр пар басталғаннан кейінгі алғашқы 10 минут ішінде белгіленсе.</div>
+            </li>
+            <li class="rule-box">
+              <span class="badge badge--warn">Кешіккені</span>
+              <div style="margin-top:6px;">Пар басталғаннан 10 минуттан кейін белгіленсе.</div>
+            </li>
+            <li class="rule-box">
+              <span class="badge badge--info">Үзілістер</span>
+              <div style="margin-top:6px;">Пар 90 мин (45 мин + 5 мин үзіліс + 45 мин); 1-пардан кейін 10 мин, 2-пардан кейін 20 мин үзіліс.</div>
+            </li>
+            <li class="rule-box">
+              <strong>13:15-тен кейін</strong>
+              <div style="margin-top:4px;">«Сабақ уақытысы бітті» мәртебесі шығады, жаңа белгілеу жабылмайды.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Мұғалім беті -->
+    <section id="panel-journal" class="tab-panel" hidden>
+      <div class="card">
+        <div class="card__header">
+          <div>
+            <h2 class="card__title">Мұғалім беті — Қатысу журналы</h2>
+            <p id="db-status-text" class="card__desc" style="margin:0;">Тіркелген студенттер тізімі</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="export-csv-btn" class="btn btn--primary">CSV жүктеу</button>
+            <button type="button" id="clear-log-btn" class="btn btn--secondary">Журналды тазалау</button>
+          </div>
+        </div>
+
+        <div class="group-pills" id="journal-group-filters">
+          <button type="button" class="chip-btn is-active" data-group="ALL">Барлық топ</button>
+          <button type="button" class="chip-btn" data-group="CS-26-01">CS-26-01</button>
+          <button type="button" class="chip-btn" data-group="CS-26-02">CS-26-02</button>
+          <button type="button" class="chip-btn" data-group="CS-26-03">CS-26-03</button>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div id="kpi-total" class="kpi__num">75</div>
+            <div class="kpi__label">Студент саны</div>
+          </div>
+          <div class="kpi">
+            <div id="kpi-present" class="kpi__num" style="color:var(--ok-text);">0</div>
+            <div class="kpi__label">Келгені</div>
+          </div>
+          <div class="kpi">
+            <div id="kpi-late" class="kpi__num" style="color:var(--warn-text);">0</div>
+            <div class="kpi__label">Кешіккені</div>
+          </div>
+          <div class="kpi">
+            <div id="kpi-rate" class="kpi__num" style="color:var(--primary);">0%</div>
+            <div class="kpi__label">Қатысу үлесі</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Аты-жөні</th>
+                <th>Топ</th>
+                <th>Пар</th>
+                <th>Уақыты</th>
+                <th>Күйі</th>
+              </tr>
+            </thead>
+            <tbody id="journal-tbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--muted);">Әзірге тіркелген студенттер жоқ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QR-код экраны -->
+    <section id="panel-qr" class="tab-panel" hidden>
+      <div class="card" style="max-width:640px;margin-inline:auto;text-align:center;">
+        <h2 class="card__title">Сабаққа арналған QR-код</h2>
+        <p class="card__desc">Телефонмен сканерлегенде тек Студент беті ашылады.</p>
+
+        <div class="qr-wrap">
+          <canvas id="qr-canvas" width="260" height="260" aria-label="QR Code"></canvas>
+          <div id="qr-token-text" style="font-size:13px;font-weight:700;color:var(--text);"></div>
+          <a id="qr-link-preview" href="#" style="font-size:12px;color:var(--primary);word-break:break-all;"></a>
+        </div>
+
+        <div class="actions-row">
+          <button id="refresh-qr-btn" type="button" class="btn btn--secondary">QR токенін жаңарту</button>
+          <button id="download-qr-btn" type="button" class="btn btn--secondary">QR суретін жүктеу</button>
+          <button id="go-student-btn" type="button" class="btn btn--primary">Студент бетін ашу</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Кесте -->
+    <section id="panel-schedule" class="tab-panel" hidden>
+      <div class="card">
+        <h2 class="card__title">Күндізгі кесте (08:00 – 13:15)</h2>
+        <p class="card__desc">Ағымдағы кезең көк түспен ерекшеленіп көрсетіледі.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Кезең</th>
+                <th>Уақыты</th>
+                <th>Ұзақтығы</th>
+                <th>Ескертпе</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://olzhas-b3d40-default-rtdb.firebaseio.com";
+    const DB_REST_URL = `${FIREBASE_DB_URL}/smartqr_attendance.json`;
+
+    const GROUPS = [
+      { code: "CS-26-01", room: "Ауд. 201" },
+      { code: "CS-26-02", room: "Ауд. 204" },
+      { code: "CS-26-03", room: "Ауд. 302" }
+    ];
+    const FIRST_NAMES = ["Айдана", "Нұрсұлтан", "Диас", "Аружан", "Ернар", "Мадина", "Санжар", "Әнел", "Темірлан", "Алина", "Бағдат", "Жансая", "Мирас", "Камила", "Данияр", "Інжу", "Азамат", "Томирис", "Рамазан", "Сезім", "Бекзат", "Ақбота", "Нұрасыл", "Айзере", "Әлихан"];
+    const LAST_NAMES = ["Серікбай", "Төлеген", "Мұрат", "Қасым", "Оспан", "Нұрлан", "Сәбит", "Ахмет", "Жұмабай", "Кәрім", "Байзақ", "Есенов", "Талғат", "Әбдіров", "Сағындық", "Мәлік", "Құрман", "Болат", "Досжан", "Нәби", "Өмірзақ", "Тұрсын", "Аманжол", "Рахмет", "Қалиев"];
+
+    const STUDENTS = [];
+    GROUPS.forEach((grp, gIdx) => {
+      for (let i = 0; i < 25; i++) {
+        const num = String(gIdx * 25 + i + 1).padStart(3, "0");
+        STUDENTS.push({
+          id: `STU-${num}`,
+          name: `${LAST_NAMES[(i + gIdx * 5) % LAST_NAMES.length]} ${FIRST_NAMES[(i * 3 + gIdx) % FIRST_NAMES.length]}`,
+          group: grp.code
+        });
+      }
+    });
+
+    const SCHEDULE = [
+      { id: "p1", label: "1-пар", start: "08:00", end: "09:30", dur: "90 мин (45+5+45)", note: "Алғашқы 10 мин (08:00–08:10) — Келгені" },
+      { id: "b1", label: "Үзіліс", start: "09:30", end: "09:40", dur: "10 мин", note: "1-пардан кейінгі үзіліс" },
+      { id: "p2", label: "2-пар", start: "09:40", end: "11:10", dur: "90 мин (45+5+45)", note: "Алғашқы 10 мин (09:40–09:50) — Келгені" },
+      { id: "b2", label: "Үзіліс", start: "11:10", end: "11:30", dur: "20 мин", note: "2-пардан кейінгі үзіліс" },
+      { id: "p3", label: "3-пар", start: "11:30", end: "13:15", dur: "105 мин", note: "Алғашқы 10 мин (11:30–11:40) — Келгені" }
+    ];
+
+    let simMode = "live";
+    let selectedStudentGroup = "ALL";
+    let journalGroup = "ALL";
+    let selectedStudent = null;
+    let qrToken = "Q01";
+    let qrStudentOnlyMode = false;
+    let attendanceLog = [];
+
+    function loadLocalLog() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("smartqr_log_v1") || "[]");
+        attendanceLog = Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        attendanceLog = [];
+      }
+    }
+
+    function saveLocalLog() {
+      try {
+        localStorage.setItem("smartqr_log_v1", JSON.stringify(attendanceLog));
+      } catch (_) {}
+    }
+
+    loadLocalLog();
+
+    async function syncFromCloud() {
+      const statusEl = document.getElementById("db-status-text");
+      if (!FIREBASE_DB_URL) return;
+
+      try {
+        const res = await fetch(`${DB_REST_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!data) {
+          attendanceLog = [];
+        } else {
+          attendanceLog = Object.values(data).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        }
+        saveLocalLog();
+        renderJournal();
+        renderRecentRegistered();
+        if (statusEl) statusEl.textContent = "Ортақ онлайн база қосулы — телефон мен компьютер синхрондалуда";
+      } catch (_) {
+        if (statusEl) statusEl.textContent = "Тіркелген студенттер тізімі (база ережелерін тексеріңіз)";
+      }
+    }
+
+    async function pushToCloud(entry) {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        await fetch(DB_REST_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry)
+        });
+      } catch (_) {}
+    }
+
+    async function clearCloudLog() {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        await fetch(DB_REST_URL, { method: "DELETE" });
+      } catch (_) {}
+    }
+
+    const toMinutes = (hhmm) => {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    };
+
+    function getCurrentHHMM() {
+      if (simMode !== "live") return simMode;
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function evaluateTime(hhmm) {
+      const mins = toMinutes(hhmm);
+      const p1Start = toMinutes("08:00"), p1End = toMinutes("09:30");
+      const b1End = toMinutes("09:40");
+      const p2Start = toMinutes("09:40"), p2End = toMinutes("11:10");
+      const b2End = toMinutes("11:30");
+      const p3Start = toMinutes("11:30"), p3End = toMinutes("13:15");
+
+      if (mins < p1Start) {
+        return { period: "Сабақ басталған жоқ", status: "Келгені", badge: "info", afterEnd: false };
+      }
+      if (mins >= p1Start && mins < p1End) {
+        return { period: "1-пар", status: mins <= p1Start + 10 ? "Келгені" : "Кешіккені", badge: mins <= p1Start + 10 ? "ok" : "warn", afterEnd: false };
+      }
+      if (mins >= p1End && mins < b1End) {
+        return { period: "Үзіліс (1-пардан кейін)", status: "Кешіккені", badge: "info", afterEnd: false };
+      }
+      if (mins >= p2Start && mins < p2End) {
+        return { period: "2-пар", status: mins <= p2Start + 10 ? "Келгені" : "Кешіккені", badge: mins <= p2Start + 10 ? "ok" : "warn", afterEnd: false };
+      }
+      if (mins >= p2End && mins < b2End) {
+        return { period: "Үзіліс (2-пардан кейін)", status: "Кешіккені", badge: "info", afterEnd: false };
+      }
+      if (mins >= p3Start && mins <= p3End) {
+        return { period: "3-пар", status: mins <= p3Start + 10 ? "Келгені" : "Кешіккені", badge: mins <= p3Start + 10 ? "ok" : "warn", afterEnd: false };
+      }
+      return { period: "Сабақ уақытысы бітті", status: "Кешіккені", badge: "warn", afterEnd: true };
+    }
+
+    function showToast(msg) {
+      if (qrStudentOnlyMode) return;
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("is-visible");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+    }
+
+    function exitQRStudentOnlyMode() {
+      qrStudentOnlyMode = false;
+      document.body.classList.remove("qr-student-only");
+    }
+
+    function switchTab(target) {
+      if (target !== "student") {
+        exitQRStudentOnlyMode();
+      }
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.tab === target);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.hidden = panel.id !== `panel-${target}`;
+      });
+      if (target === "qr") drawQRCode();
+      if (target === "journal") {
+        renderJournal();
+        syncFromCloud();
+      }
+      if (target === "schedule") renderSchedule();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".sim-bar .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sim-bar .chip-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        simMode = btn.dataset.sim;
+        updateClockAndStatus();
+      });
+    });
+
+    document.querySelectorAll("#student-group-filters .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#student-group-filters .chip-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        selectedStudentGroup = btn.dataset.group;
+        renderStudents();
+      });
+    });
+
+    document.getElementById("student-search").addEventListener("input", renderStudents);
+
+    function syncSelectedStudentUI() {
+      const nameEl = document.getElementById("selected-name");
+      const metaEl = document.getElementById("selected-meta");
+      const btn = document.getElementById("confirm-attendance");
+
+      if (!selectedStudent) {
+        nameEl.textContent = "—";
+        metaEl.textContent = "ID: — • Топ: —";
+        btn.disabled = true;
+        return;
+      }
+
+      nameEl.textContent = selectedStudent.name;
+      metaEl.textContent = `ID: ${selectedStudent.id} • Топ: ${selectedStudent.group}`;
+      btn.disabled = false;
+    }
+
+    function renderStudents() {
+      const q = qrStudentOnlyMode ? "" : document.getElementById("student-search").value.trim().toLowerCase();
+      const selectEl = document.getElementById("student-select");
+      const filtered = STUDENTS.filter((s) => {
+        const matchGroup = qrStudentOnlyMode || selectedStudentGroup === "ALL" || s.group === selectedStudentGroup;
+        const matchQuery = !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+        return matchGroup && matchQuery;
+      });
+
+      if (!filtered.length) {
+        selectEl.innerHTML = `<option value="">Студент табылмады</option>`;
+        selectedStudent = null;
+        syncSelectedStudentUI();
+        return;
+      }
+
+      if (!selectedStudent || !filtered.some((s) => s.id === selectedStudent.id)) {
+        selectedStudent = filtered[0];
+      }
+
+      selectEl.innerHTML = filtered.map((s) =>
+        `<option value="${s.id}" ${s.id === selectedStudent.id ? "selected" : ""}>${s.name} — ${s.group} (${s.id})</option>`
+      ).join("");
+
+      syncSelectedStudentUI();
+    }
+
+    document.getElementById("student-select").addEventListener("change", (e) => {
+      selectedStudent = STUDENTS.find((x) => x.id === e.target.value) || null;
+      syncSelectedStudentUI();
+    });
+
+    function renderRecentRegistered() {
+      const box = document.getElementById("recent-registered-list");
+      if (!attendanceLog.length) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--muted);">Әзірге жазбалар жоқ</div>`;
+        return;
+      }
+      box.innerHTML = attendanceLog.slice(0, 4).map((r) => `
+        <div class="recent-item">
+          <span><strong>${r.name}</strong> <span style="color:var(--muted);">(${r.group}, ${r.time})</span></span>
+          <span class="badge ${r.status === "Келгені" ? "badge--ok" : "badge--warn"}">${r.status}</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("confirm-attendance").addEventListener("click", async () => {
+      if (!selectedStudent) return;
+      const hhmm = getCurrentHHMM();
+      const evalRes = evaluateTime(hhmm);
+
+      const entry = {
+        id: selectedStudent.id,
+        name: selectedStudent.name,
+        group: selectedStudent.group,
+        period: evalRes.period,
+        time: hhmm,
+        status: evalRes.status,
+        ts: Date.now()
+      };
+
+      attendanceLog = [entry, ...attendanceLog];
+      saveLocalLog();
+      await pushToCloud(entry);
+
+      renderRecentRegistered();
+      renderJournal();
+      exitQRStudentOnlyMode();
+      switchTab("journal");
+      showToast(`${selectedStudent.name} тіркелді — Мұғалім беті ашылды`);
+    });
+
+    document.querySelectorAll("#journal-group-filters .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#journal-group-filters .chip-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        journalGroup = btn.dataset.group;
+        renderJournal();
+      });
+    });
+
+    function renderJournal() {
+      const rows = journalGroup === "ALL"
+        ? attendanceLog
+        : attendanceLog.filter((r) => r.group === journalGroup);
+
+      const totalGroupStudents = journalGroup === "ALL" ? STUDENTS.length : 25;
+      const presentCount = rows.filter((r) => r.status === "Келгені").length;
+      const lateCount = rows.filter((r) => r.status === "Кешіккені").length;
+      const uniqueMarked = new Set(rows.map((r) => r.id)).size;
+      const rate = Math.min(100, Math.round((uniqueMarked / totalGroupStudents) * 100));
+
+      document.getElementById("kpi-total").textContent = totalGroupStudents;
+      document.getElementById("kpi-present").textContent = presentCount;
+      document.getElementById("kpi-late").textContent = lateCount;
+      document.getElementById("kpi-rate").textContent = `${rate}%`;
+
+      const tbody = document.getElementById("journal-tbody");
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td>${r.id}</td>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.group}</td>
+          <td>${r.period}</td>
+          <td>${r.time}</td>
+          <td><span class="badge ${r.status === "Келгені" ? "badge--ok" : "badge--warn"}">${r.status}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted);">Әзірге тіркелген студенттер жоқ</td></tr>`;
+    }
+
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const header = ["ID", "Аты-жөні", "Топ", "Пар", "Уақыты", "Күйі"];
+      const lines = [header.join(","), ...attendanceLog.map((r) =>
+        [r.id, `"${r.name}"`, r.group, `"${r.period}"`, r.time, `"${r.status}"`].join(",")
+      )];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "smartqr-attendance.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV файлы жүктелді");
+    });
+
+    document.getElementById("clear-log-btn").addEventListener("click", async () => {
+      attendanceLog = [];
+      try {
+        localStorage.removeItem("smartqr_log_v1");
+      } catch (_) {}
+      await clearCloudLog();
+      renderJournal();
+      renderRecentRegistered();
+      showToast("Журнал тазаланды");
+    });
+
+    function getQRUrl() {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?mode=student&q=${encodeURIComponent(qrToken)}&v=${Date.now().toString().slice(-4)}`;
+    }
+
+    function gfMul(a, b) {
+      let p = 0;
+      for (let i = 0; i < 8; i++) {
+        if (b & 1) p ^= a;
+        const hi = a & 0x80;
+        a = (a << 1) & 0xff;
+        if (hi) a ^= 0x1d;
+        b >>= 1;
+      }
+      return p;
+    }
+
+    function rsRemainder(data, ecLen) {
+      let gen = [1];
+      for (let i = 0; i < ecLen; i++) {
+        let factor = 1;
+        for (let k = 0; k < i; k++) factor = gfMul(factor, 2);
+        const next = new Array(gen.length + 1).fill(0);
+        for (let j = 0; j < gen.length; j++) {
+          next[j] ^= gen[j];
+          next[j + 1] ^= gfMul(gen[j], factor);
+        }
+        gen = next;
+      }
+      const rem = new Array(ecLen).fill(0);
+      for (const byte of data) {
+        const lead = byte ^ rem[0];
+        rem.shift();
+        rem.push(0);
+        for (let i = 0; i < ecLen; i++) {
+          rem[i] ^= gfMul(gen[i + 1], lead);
+        }
+      }
+      return rem;
+    }
+
+    function generateQRMatrixV3(text) {
+      const size = 29;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const placeFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            reserved[rr][cc] = true;
+            if (r >= 0 && r <= 6 && c >= 0 && c <= 6) {
+              const edge = r === 0 || r === 6 || c === 0 || c === 6;
+              const core = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              matrix[rr][cc] = (edge || core) ? 1 : 0;
+            } else {
+              matrix[rr][cc] = 0;
+            }
+          }
+        }
+      };
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const rr = 22 + r, cc = 22 + c;
+          reserved[rr][cc] = true;
+          const edge = Math.abs(r) === 2 || Math.abs(c) === 2;
+          matrix[rr][cc] = (edge || (r === 0 && c === 0)) ? 1 : 0;
+        }
+      }
+
+      for (let i = 8; i < size - 8; i++) {
+        if (!reserved[6][i]) { matrix[6][i] = i % 2 === 0 ? 1 : 0; reserved[6][i] = true; }
+        if (!reserved[i][6]) { matrix[i][6] = i % 2 === 0 ? 1 : 0; reserved[i][6] = true; }
+      }
+
+      matrix[size - 8][8] = 1;
+      reserved[size - 8][8] = true;
+      for (let i = 0; i < 9; i++) { reserved[8][i] = true; reserved[i][8] = true; }
+      for (let i = size - 8; i < size; i++) { reserved[8][i] = true; reserved[i][8] = true; }
+
+      const maxDataBytes = 55;
+      const rawBytes = [];
+      for (let i = 0; i < text.length && rawBytes.length < maxDataBytes - 2; i++) {
+        rawBytes.push(text.charCodeAt(i) & 0xff);
+      }
+
+      const bits = [0, 1, 0, 0];
+      const len = rawBytes.length;
+      for (let b = 7; b >= 0; b--) bits.push((len >> b) & 1);
+      for (const byte of rawBytes) {
+        for (let b = 7; b >= 0; b--) bits.push((byte >> b) & 1);
+      }
+
+      const targetDataBits = maxDataBytes * 8;
+      for (let t = 0; t < 4 && bits.length < targetDataBits; t++) bits.push(0);
+      while (bits.length % 8 !== 0 && bits.length < targetDataBits) bits.push(0);
+
+      const padSeq = [0xec, 0x11];
+      let p = 0;
+      while (bits.length < targetDataBits) {
+        const val = padSeq[p++ % 2];
+        for (let b = 7; b >= 0 && bits.length < targetDataBits; b--) bits.push((val >> b) & 1);
+      }
+
+      const dataBytes = [];
+      for (let i = 0; i < targetDataBits; i += 8) {
+        let byte = 0;
+        for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i + b];
+        dataBytes.push(byte);
+      }
+
+      const ecBytes = rsRemainder(dataBytes, 15);
+      const allBytes = dataBytes.concat(ecBytes);
+      const allBits = [];
+      for (const byte of allBytes) {
+        for (let b = 7; b >= 0; b--) allBits.push((byte >> b) & 1);
+      }
+
+      let ptr = 0;
+      let up = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const r = up ? (size - 1 - step) : step;
+          for (let d = 0; d < 2; d++) {
+            const c = col - d;
+            if (reserved[r][c]) continue;
+            const bit = ptr < allBits.length ? allBits[ptr++] : 0;
+            const mask = ((r + c) % 2 === 0) ? 1 : 0;
+            matrix[r][c] = bit ^ mask;
+          }
+        }
+        up = !up;
+      }
+
+      const fmt = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      const coords = [
+        [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+        [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+      ];
+      fmt.forEach((bit, i) => {
+        const [r, c] = coords[i];
+        matrix[r][c] = bit;
+      });
+      for (let i = 0; i < 7; i++) matrix[size - 1 - i][8] = fmt[i];
+      for (let i = 0; i < 8; i++) matrix[8][size - 8 + i] = fmt[7 + i];
+
+      return matrix;
+    }
+
+    function drawQRCode() {
+      const canvas = document.getElementById("qr-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const url = getQRUrl();
+      const matrix = generateQRMatrixV3(url);
+      const count = matrix.length;
+      const quiet = 3;
+      const total = count + quiet * 2;
+      const cell = Math.floor(canvas.width / total);
+      const offset = Math.floor((canvas.width - cell * total) / 2);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (matrix[r][c] === 1) {
+            ctx.fillRect(offset + (c + quiet) * cell, offset + (r + quiet) * cell, cell, cell);
+          }
+        }
+      }
+
+      document.getElementById("qr-token-text").textContent = `Белсенді токен: ${qrToken}`;
+      const previewLink = document.getElementById("qr-link-preview");
+      previewLink.href = url;
+      previewLink.textContent = url;
+    }
+
+    document.getElementById("refresh-qr-btn").addEventListener("click", () => {
+      qrToken = "Q" + Math.floor(10 + Math.random() * 89);
+      drawQRCode();
+      showToast("QR токені жаңартылды");
+    });
+
+    document.getElementById("download-qr-btn").addEventListener("click", () => {
+      const canvas = document.getElementById("qr-canvas");
+      const link = document.createElement("a");
+      link.download = `smartqr-${qrToken}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("QR суреті (.png) жүктелді");
+    });
+
+    document.getElementById("go-student-btn").addEventListener("click", () => {
+      switchTab("student");
+    });
+
+    function renderSchedule() {
+      const hhmm = getCurrentHHMM();
+      const mins = toMinutes(hhmm);
+      const tbody = document.getElementById("schedule-tbody");
+      tbody.innerHTML = SCHEDULE.map((item) => {
+        const active = mins >= toMinutes(item.start) && mins <= toMinutes(item.end);
+        return `
+          <tr class="schedule-row ${active ? "is-current" : ""}">
+            <td>${item.label}</td>
+            <td>${item.start} – ${item.end}</td>
+            <td>${item.dur}</td>
+            <td>${item.note}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function updateClockAndStatus() {
+      const hhmm = getCurrentHHMM();
+      const info = evaluateTime(hhmm);
+      document.getElementById("live-clock").textContent = hhmm;
+
+      const badge = document.getElementById("period-badge");
+      badge.textContent = info.period;
+      badge.className = `badge badge--${info.badge}`;
+
+      document.getElementById("current-period-summary").innerHTML = info.afterEnd
+        ? `Ағымдағы уақыт: <strong>${hhmm}</strong>. <strong>Сабақ уақытысы бітті</strong> — белгілеу жабылмайды (мәртебе: <em>${info.status}</em>).`
+        : `Ағымдағы кезең: <strong>${info.period}</strong> (${hhmm}). Белгілегенде <strong>«${info.status}»</strong> мәртебесі қойылады.`;
+
+      renderSchedule();
+    }
+
+    (function init() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const incomingQR = params.get("q") || params.get("qr");
+        const modeParam = params.get("mode");
+        if (incomingQR || modeParam === "student") {
+          if (incomingQR) qrToken = incomingQR;
+          qrStudentOnlyMode = true;
+          document.body.classList.add("qr-student-only");
+          switchTab("student");
+        }
+      } catch (_) {}
+
+      renderStudents();
+      renderJournal();
+      renderRecentRegistered();
+      updateClockAndStatus();
+      drawQRCode();
+      syncFromCloud();
+      setInterval(() => {
+        if (simMode === "live") updateClockAndStatus();
+      }, 1000);
+      setInterval(syncFromCloud, 1500);
+    })();
+  </script>
+</body>
+</html>
