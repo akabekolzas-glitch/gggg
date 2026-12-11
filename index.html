@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartQR Attend Pro — Сабаққа Қатысу Жүйесі</title>
+  <title>SmartQR Attend Pro — Студент және Мұғалім Жүйесі</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -232,6 +232,7 @@
       display: none;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       padding: 10px 14px;
       border-radius: 10px;
@@ -307,6 +308,7 @@
 
     .status-alert.is-visible {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -520,9 +522,9 @@
 
   <main class="container">
     <nav class="tabs" aria-label="Бөлімдер">
-      <button type="button" class="tab-btn is-active" data-tab="student">Студентке кіру</button>
+      <button type="button" class="tab-btn is-active" data-tab="student">Студент беті</button>
+      <button type="button" class="tab-btn" data-tab="journal">Мұғалім беті (Журнал)</button>
       <button type="button" class="tab-btn" data-tab="qr">QR-код экраны</button>
-      <button type="button" class="tab-btn" data-tab="journal">Журнал және есеп</button>
       <button type="button" class="tab-btn" data-tab="schedule">Кесте (08:00–13:15)</button>
     </nav>
 
@@ -535,15 +537,15 @@
       <button type="button" class="chip-btn" data-sim="13:30">13:30 (Аяқталды)</button>
     </div>
 
-    <!-- 1. Студентке кіру -->
+    <!-- 1. Студент беті -->
     <section id="panel-student" class="tab-panel">
       <div class="grid-2">
         <div id="student-register-card" class="card">
-          <h2 class="card__title">Студентті оңай тіркеу</h2>
-          <p class="card__desc">1) Топты таңдаңыз → 2) Атыңызды таңдаңыз → 3) Тіркелу батырмасын басыңыз. Дерек бірден журналға түседі.</p>
+          <h2 class="card__title">Студент беті — Сабаққа тіркелу</h2>
+          <p class="card__desc">QR-код арқылы кірген соң тобыңызды және аты-жөніңізді таңдап тіркеліңіз. Тіркелу дерегі бірден Мұғалім бетіне (Журналға) жіберіледі.</p>
 
           <div id="qr-entry-banner" class="qr-banner" role="status">
-            <span id="qr-entry-text">QR-код арқылы кірдіңіз — атыңызды таңдап тіркеліңіз.</span>
+            <span id="qr-entry-text">QR-код арқылы Студент бетіне кірдіңіз — атыңызды таңдап тіркеліңіз.</span>
             <span class="badge badge--ok">QR Расталды</span>
           </div>
 
@@ -555,7 +557,7 @@
           </div>
 
           <div class="field-group">
-            <label for="student-search" class="field-label">Аты-жөні немесе ID бойынша іздеу (міндетті емес)</label>
+            <label for="student-search" class="field-label">Аты-жөні немесе ID бойынша іздеу</label>
             <input id="student-search" class="input-control" type="search" placeholder="Мысалы: Серікбай немесе STU-001..." />
           </div>
 
@@ -566,22 +568,22 @@
 
           <div class="selected-summary">
             <div>
-              <div style="font-size:12px;color:var(--muted);">Таңдалған студент</div>
+              <div style="font-size:12px;color:var(--muted);">Тіркелуге дайын студент</div>
               <strong id="selected-name">—</strong>
               <div id="selected-meta" style="font-size:13px;color:var(--muted);">ID: — • Топ: —</div>
             </div>
-            <button type="button" id="confirm-attendance" class="btn btn--primary" disabled>Тіркелу / Қатысуды белгілеу</button>
+            <button type="button" id="confirm-attendance" class="btn btn--primary" disabled>Тіркелуді растау</button>
           </div>
 
           <div id="register-success-box" class="status-alert" role="status">
             <span id="register-success-text"></span>
-            <button type="button" id="open-journal-btn" class="btn btn--secondary" style="padding:6px 12px;font-size:12px;">Журналды көру</button>
+            <button type="button" id="open-journal-btn" class="btn btn--secondary" style="padding:6px 12px;font-size:12px;">Мұғалім бетін ашу</button>
           </div>
 
           <div class="recent-box">
-            <div class="recent-box__title">Соңғы тіркелгендер (журналмен байланысқан)</div>
+            <div class="recent-box__title">Соңғы тіркелген студенттер (Мұғалім бетімен синхрондалған)</div>
             <div id="recent-registered-list">
-              <div style="font-size:13px;color:var(--muted);">Әзірге ешкім тіркелген жоқ</div>
+              <div style="font-size:13px;color:var(--muted);">Әзірге тіркелген студенттер жоқ</div>
             </div>
           </div>
         </div>
@@ -612,33 +614,13 @@
       </div>
     </section>
 
-    <!-- 2. QR-код экраны -->
-    <section id="panel-qr" class="tab-panel" hidden>
-      <div class="card" style="max-width:640px;margin-inline:auto;text-align:center;">
-        <h2 class="card__title">Сабаққа арналған ұзақ тұратын QR-код</h2>
-        <p class="card__desc">Телефон камерасымен QR-кодты түсіріп, сілтеме арқылы тікелей тіркелу бетіне өтіңіз.</p>
-
-        <div class="qr-wrap">
-          <canvas id="qr-canvas" width="260" height="260" aria-label="QR Code"></canvas>
-          <div id="qr-token-text" style="font-size:13px;font-weight:700;color:var(--text);"></div>
-          <a id="qr-link-preview" href="#" style="font-size:12px;color:var(--primary);word-break:break-all;"></a>
-        </div>
-
-        <div class="actions-row">
-          <button id="refresh-qr-btn" type="button" class="btn btn--secondary">QR токенін жаңарту</button>
-          <button id="download-qr-btn" type="button" class="btn btn--secondary">QR суретін жүктеу</button>
-          <button id="go-student-btn" type="button" class="btn btn--primary">Тіркелу бетін ашу</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Журнал және есеп -->
+    <!-- 2. Мұғалім беті (Журнал) -->
     <section id="panel-journal" class="tab-panel" hidden>
       <div class="card">
         <div class="card__header">
           <div>
-            <h2 class="card__title">Қатысу журналы</h2>
-            <p class="card__desc" style="margin:0;">Тіркелген, келген және кешіккен студенттер тізімі</p>
+            <h2 class="card__title">Мұғалім беті — Қатысу журналы</h2>
+            <p class="card__desc" style="margin:0;">Студенттер QR арқылы тіркелгенде олардың уақыты, тобы және күйі осында бірден шығады</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" id="export-csv-btn" class="btn btn--primary">CSV жүктеу</button>
@@ -681,13 +663,34 @@
                 <th>Топ</th>
                 <th>Пар</th>
                 <th>Уақыты</th>
+                <th>QR / Көз</th>
                 <th>Күйі</th>
               </tr>
             </thead>
             <tbody id="journal-tbody">
-              <tr><td colspan="6" style="text-align:center;color:var(--muted);">Әзірге жазбалар жоқ</td></tr>
+              <tr><td colspan="7" style="text-align:center;color:var(--muted);">Әзірге тіркелген студенттер жоқ</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QR-код экраны -->
+    <section id="panel-qr" class="tab-panel" hidden>
+      <div class="card" style="max-width:640px;margin-inline:auto;text-align:center;">
+        <h2 class="card__title">Сабаққа арналған QR-код</h2>
+        <p class="card__desc">Телефон камерасымен QR-кодты түсіргенде сілтеме арқылы бірден Студент беті ашылады.</p>
+
+        <div class="qr-wrap">
+          <canvas id="qr-canvas" width="260" height="260" aria-label="QR Code"></canvas>
+          <div id="qr-token-text" style="font-size:13px;font-weight:700;color:var(--text);"></div>
+          <a id="qr-link-preview" href="#" style="font-size:12px;color:var(--primary);word-break:break-all;"></a>
+        </div>
+
+        <div class="actions-row">
+          <button id="refresh-qr-btn" type="button" class="btn btn--secondary">QR токенін жаңарту</button>
+          <button id="download-qr-btn" type="button" class="btn btn--secondary">QR суретін жүктеу</button>
+          <button id="go-student-btn" type="button" class="btn btn--primary">Студент бетін ашу</button>
         </div>
       </div>
     </section>
@@ -753,12 +756,22 @@
     let openedViaQR = false;
     let attendanceLog = [];
 
-    try {
-      attendanceLog = JSON.parse(localStorage.getItem("smartqr_log_v1") || "[]");
-      if (!Array.isArray(attendanceLog)) attendanceLog = [];
-    } catch (_) {
-      attendanceLog = [];
+    function loadLog() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("smartqr_log_v1") || "[]");
+        attendanceLog = Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        attendanceLog = [];
+      }
     }
+
+    function saveLog() {
+      try {
+        localStorage.setItem("smartqr_log_v1", JSON.stringify(attendanceLog));
+      } catch (_) {}
+    }
+
+    loadLog();
 
     const toMinutes = (hhmm) => {
       const [h, m] = hhmm.split(":").map(Number);
@@ -806,7 +819,7 @@
       toast.textContent = msg;
       toast.classList.add("is-visible");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+      showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 2800);
     }
 
     function switchTab(target, shouldScroll = false) {
@@ -821,7 +834,10 @@
         if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       if (target === "qr") drawQRCode();
-      if (target === "journal") renderJournal();
+      if (target === "journal") {
+        loadLog();
+        renderJournal();
+      }
       if (target === "schedule") renderSchedule();
     }
 
@@ -901,12 +917,12 @@
     function renderRecentRegistered() {
       const box = document.getElementById("recent-registered-list");
       if (!attendanceLog.length) {
-        box.innerHTML = `<div style="font-size:13px;color:var(--muted);">Әзірге ешкім тіркелген жоқ</div>`;
+        box.innerHTML = `<div style="font-size:13px;color:var(--muted);">Әзірге тіркелген студенттер жоқ</div>`;
         return;
       }
       box.innerHTML = attendanceLog.slice(0, 4).map((r) => `
         <div class="recent-item">
-          <span><strong>${r.name}</strong> <span style="color:var(--muted);">(${r.group}, ${r.time})</span></span>
+          <span><strong>${r.name}</strong> <span style="color:var(--muted);">(${r.group}, ${r.time} • ${r.source || "Студент беті"})</span></span>
           <span class="badge ${r.status === "Келгені" ? "badge--ok" : "badge--warn"}">${r.status}</span>
         </div>
       `).join("");
@@ -916,6 +932,7 @@
       if (!selectedStudent) return;
       const hhmm = getCurrentHHMM();
       const evalRes = evaluateTime(hhmm);
+      const sourceLabel = openedViaQR ? `QR (${qrToken})` : "Студент беті";
 
       const entry = {
         id: selectedStudent.id,
@@ -923,22 +940,21 @@
         group: selectedStudent.group,
         period: evalRes.period,
         time: hhmm,
+        source: sourceLabel,
         status: evalRes.status
       };
 
       attendanceLog = [entry, ...attendanceLog];
-      try {
-        localStorage.setItem("smartqr_log_v1", JSON.stringify(attendanceLog));
-      } catch (_) {}
+      saveLog();
 
       const alertBox = document.getElementById("register-success-box");
       const alertText = document.getElementById("register-success-text");
       alertBox.classList.add("is-visible");
-      alertText.textContent = `✓ ${selectedStudent.name} (${selectedStudent.group}) журналға «${evalRes.status}» болып тіркелді (${hhmm}).`;
+      alertText.textContent = `✓ ${selectedStudent.name} (${selectedStudent.group}) тіркелді — дерек Мұғалім бетіне (Журналға) жіберілді (${hhmm}, ${evalRes.status}).`;
 
       renderJournal();
       renderRecentRegistered();
-      showToast(`${selectedStudent.name} журналға қосылды`);
+      showToast(`${selectedStudent.name} тіркелді → Мұғалім бетіне шықты`);
     });
 
     document.getElementById("open-journal-btn").addEventListener("click", () => {
@@ -974,19 +990,20 @@
       tbody.innerHTML = rows.map((r) => `
         <tr>
           <td>${r.id}</td>
-          <td>${r.name}</td>
+          <td><strong>${r.name}</strong></td>
           <td>${r.group}</td>
           <td>${r.period}</td>
           <td>${r.time}</td>
+          <td><span class="badge badge--info">${r.source || "Студент беті"}</span></td>
           <td><span class="badge ${r.status === "Келгені" ? "badge--ok" : "badge--warn"}">${r.status}</span></td>
         </tr>
-      `).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted);">Әзірге жазбалар жоқ</td></tr>`;
+      `).join("") || `<tr><td colspan="7" style="text-align:center;color:var(--muted);">Әзірге тіркелген студенттер жоқ</td></tr>`;
     }
 
     document.getElementById("export-csv-btn").addEventListener("click", () => {
-      const header = ["ID", "Аты-жөні", "Топ", "Пар", "Уақыты", "Күйі"];
+      const header = ["ID", "Аты-жөні", "Топ", "Пар", "Уақыты", "Көз", "Күйі"];
       const lines = [header.join(","), ...attendanceLog.map((r) =>
-        [r.id, `"${r.name}"`, r.group, `"${r.period}"`, r.time, `"${r.status}"`].join(",")
+        [r.id, `"${r.name}"`, r.group, `"${r.period}"`, r.time, `"${r.source || "Студент беті"}"`, `"${r.status}"`].join(",")
       )];
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -1011,7 +1028,7 @@
 
     function getQRUrl() {
       const base = window.location.href.split("?")[0].split("#")[0];
-      return `${base}?q=${encodeURIComponent(qrToken)}`;
+      return `${base}?mode=student&q=${encodeURIComponent(qrToken)}`;
     }
 
     function gfMul(a, b) {
@@ -1200,7 +1217,7 @@
     document.getElementById("refresh-qr-btn").addEventListener("click", () => {
       qrToken = "Q" + Math.floor(10 + Math.random() * 89);
       drawQRCode();
-      showToast("QR токені және сілтемесі жаңартылды");
+      showToast("QR токені және Студент беті сілтемесі жаңартылды");
     });
 
     document.getElementById("download-qr-btn").addEventListener("click", () => {
@@ -1249,19 +1266,30 @@
       renderSchedule();
     }
 
+    window.addEventListener("storage", (e) => {
+      if (e.key === "smartqr_log_v1") {
+        loadLog();
+        renderJournal();
+        renderRecentRegistered();
+      }
+    });
+
     (function init() {
       try {
         const params = new URLSearchParams(window.location.search);
         const incomingQR = params.get("q") || params.get("qr");
+        const modeParam = params.get("mode");
         if (incomingQR) {
           qrToken = incomingQR;
           openedViaQR = true;
           const banner = document.getElementById("qr-entry-banner");
           const bannerText = document.getElementById("qr-entry-text");
           if (banner) banner.classList.add("is-visible");
-          if (bannerText) bannerText.textContent = `QR-код (${qrToken}) арқылы кірдіңіз — атыңызды таңдап тіркеліңіз.`;
+          if (bannerText) bannerText.textContent = `QR-код (${qrToken}) арқылы Студент бетіне кірдіңіз — атыңызды таңдап тіркеліңіз.`;
           switchTab("student", true);
-          showToast(`QR арқылы тіркелу бетіне өттіңіз (${qrToken})`);
+          showToast(`QR арқылы Студент бетіне кірдіңіз (${qrToken})`);
+        } else if (modeParam === "student") {
+          switchTab("student", true);
         }
       } catch (_) {}
 
