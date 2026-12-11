@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>SmartQR Attend Pro</title>
   <style>
     :root {
@@ -43,22 +44,40 @@
       padding: 20px 16px 48px;
     }
 
-    /* QR студент режимінде тек студент картасы ғана тұрады */
+    /* QR сканерлегенде тек студентті тіркеу формасы ғана көрінеді */
     body.qr-student-only .topbar,
     body.qr-student-only .tabs,
     body.qr-student-only .sim-bar,
     body.qr-student-only .rules-col,
-    body.qr-student-only .recent-box {
+    body.qr-student-only .recent-box,
+    body.qr-student-only .group-pills,
+    body.qr-student-only .search-field-group,
+    body.qr-student-only .toast,
+    body.qr-student-only #panel-journal,
+    body.qr-student-only #panel-qr,
+    body.qr-student-only #panel-schedule {
       display: none !important;
     }
 
     body.qr-student-only .container {
-      max-width: 560px;
-      padding-top: 28px;
+      max-width: 480px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    body.qr-student-only #panel-student {
+      width: 100%;
     }
 
     body.qr-student-only .grid-2 {
       grid-template-columns: 1fr;
+    }
+
+    body.qr-student-only #student-register-card {
+      margin-bottom: 0;
     }
 
     /* Topbar */
@@ -522,7 +541,7 @@
       <div class="grid-2">
         <div id="student-register-card" class="card">
           <h2 class="card__title">Студентті тіркеу</h2>
-          <p class="card__desc">Аты-жөніңізді таңдап, батырманы басыңыз — тіркелгеннен кейін Мұғалім беті бірден ашылады.</p>
+          <p class="card__desc">Аты-жөніңізді таңдап, «Тіркелу» батырмасын басыңыз.</p>
 
           <div class="group-pills" id="student-group-filters">
             <button type="button" class="chip-btn is-active" data-group="ALL">Барлық топ (75)</button>
@@ -531,7 +550,7 @@
             <button type="button" class="chip-btn" data-group="CS-26-03">CS-26-03 (25)</button>
           </div>
 
-          <div class="field-group">
+          <div class="field-group search-field-group">
             <label for="student-search" class="field-label">Іздеу</label>
             <input id="student-search" class="input-control" type="search" placeholder="Аты-жөні немесе ID..." />
           </div>
@@ -782,6 +801,7 @@
     }
 
     function showToast(msg) {
+      if (qrStudentOnlyMode) return;
       const toast = document.getElementById("toast");
       if (!toast) return;
       toast.textContent = msg;
@@ -855,10 +875,10 @@
     }
 
     function renderStudents() {
-      const q = document.getElementById("student-search").value.trim().toLowerCase();
+      const q = qrStudentOnlyMode ? "" : document.getElementById("student-search").value.trim().toLowerCase();
       const selectEl = document.getElementById("student-select");
       const filtered = STUDENTS.filter((s) => {
-        const matchGroup = selectedStudentGroup === "ALL" || s.group === selectedStudentGroup;
+        const matchGroup = qrStudentOnlyMode || selectedStudentGroup === "ALL" || s.group === selectedStudentGroup;
         const matchQuery = !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
         return matchGroup && matchQuery;
       });
@@ -918,7 +938,6 @@
       saveLog();
       renderRecentRegistered();
 
-      // Тіркелгеннен кейін бірден Мұғалім бетіне (Журналға) өту
       exitQRStudentOnlyMode();
       switchTab("journal");
       showToast(`${selectedStudent.name} тіркелді — Мұғалім беті ашылды`);
@@ -989,7 +1008,7 @@
 
     function getQRUrl() {
       const base = window.location.href.split("?")[0].split("#")[0];
-      return `${base}?mode=student&q=${encodeURIComponent(qrToken)}`;
+      return `${base}?mode=student&q=${encodeURIComponent(qrToken)}&v=${Date.now().toString().slice(-4)}`;
     }
 
     function gfMul(a, b) {
