@@ -357,7 +357,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       padding: 16px 0;
     }
 
@@ -446,34 +446,3 @@
 
     .toast {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: 0.2s ease;
-      z-index: 50;
-    }
-
-    .toast.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 900px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .kpis { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 520px) {
-      .kpis { grid-template-columns: 1fr; }
-      .clock-box__time { font-size: 15px; }
-    }
-  </style>
