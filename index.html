@@ -608,7 +608,7 @@
         <div class="card__header">
           <div>
             <h2 class="card__title">Мұғалім беті — Қатысу журналы</h2>
-            <p class="card__desc" style="margin:0;">Тіркелген студенттер тізімі</p>
+            <p id="db-status-text" class="card__desc" style="margin:0;">Тіркелген студенттер тізімі</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" id="export-csv-btn" class="btn btn--primary">CSV жүктеу</button>
@@ -706,7 +706,12 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const FIREBASE_DB_URL = "https://olzhas-b3d40-default-rtdb.firebaseio.com";[cite: 4]
+
     const GROUPS = [
       { code: "CS-26-01", room: "Ауд. 201" },
       { code: "CS-26-02", room: "Ауд. 204" },
@@ -742,8 +747,9 @@
     let qrToken = "Q01";
     let qrStudentOnlyMode = false;
     let attendanceLog = [];
+    let dbRef = null;
 
-    function loadLog() {
+    function loadLocalLog() {
       try {
         const parsed = JSON.parse(localStorage.getItem("smartqr_log_v1") || "[]");
         attendanceLog = Array.isArray(parsed) ? parsed : [];
@@ -752,13 +758,44 @@
       }
     }
 
-    function saveLog() {
+    function saveLocalLog() {
       try {
         localStorage.setItem("smartqr_log_v1", JSON.stringify(attendanceLog));
       } catch (_) {}
     }
 
-    loadLog();
+    loadLocalLog();
+
+    function initSharedDatabase() {
+      const statusEl = document.getElementById("db-status-text");
+      if (!FIREBASE_DB_URL) {
+        if (statusEl) {
+          statusEl.textContent = "Тіркелген студенттер тізімі (ортақ база қосылмаған — тек осы құрылғыда сақталады)";
+        }
+        return;
+      }
+
+      try {
+        const app = initializeApp({ databaseURL: FIREBASE_DB_URL });
+        const db = getDatabase(app);
+        dbRef = ref(db, "smartqr_attendance");
+        if (statusEl) statusEl.textContent = "Ортақ онлайн база қосулы — телефон мен компьютер синхрондалуда";
+
+        onValue(dbRef, (snapshot) => {
+          const val = snapshot.val();
+          if (!val) {
+            attendanceLog = [];
+          } else {
+            attendanceLog = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          }
+          saveLocalLog();
+          renderJournal();
+          renderRecentRegistered();
+        });
+      } catch (_) {
+        if (statusEl) statusEl.textContent = "Базаға қосылу қатесі — жергілікті режим";
+      }
+    }
 
     const toMinutes = (hhmm) => {
       const [h, m] = hhmm.split(":").map(Number);
@@ -827,7 +864,7 @@
       });
       if (target === "qr") drawQRCode();
       if (target === "journal") {
-        loadLog();
+        loadLocalLog();
         renderJournal();
       }
       if (target === "schedule") renderSchedule();
@@ -931,13 +968,17 @@
         group: selectedStudent.group,
         period: evalRes.period,
         time: hhmm,
-        status: evalRes.status
+        status: evalRes.status,
+        ts: Date.now()
       };
 
       attendanceLog = [entry, ...attendanceLog];
-      saveLog();
-      renderRecentRegistered();
+      saveLocalLog();
+      if (dbRef) {
+        push(dbRef, entry).catch(() => {});
+      }
 
+      renderRecentRegistered();
       exitQRStudentOnlyMode();
       switchTab("journal");
       showToast(`${selectedStudent.name} тіркелді — Мұғалім беті ашылды`);
@@ -1001,6 +1042,9 @@
       try {
         localStorage.removeItem("smartqr_log_v1");
       } catch (_) {}
+      if (dbRef) {
+        set(dbRef, null).catch(() => {});
+      }
       renderJournal();
       renderRecentRegistered();
       showToast("Журнал тазаланды");
@@ -1264,6 +1308,7 @@
       renderRecentRegistered();
       updateClockAndStatus();
       drawQRCode();
+      initSharedDatabase();
       setInterval(() => {
         if (simMode === "live") updateClockAndStatus();
       }, 1000);
