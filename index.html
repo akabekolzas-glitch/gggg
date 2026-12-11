@@ -228,6 +228,24 @@
       color: var(--muted);
     }
 
+    .qr-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .qr-banner.is-visible {
+      display: flex;
+    }
+
     .group-filters {
       display: flex;
       flex-wrap: wrap;
@@ -516,9 +534,14 @@
     <!-- 1. Студентке кіру -->
     <section id="panel-student" class="tab-panel">
       <div class="grid-2">
-        <div class="card">
-          <h2 class="card__title">Студенттің қатысуын белгілеу</h2>
-          <p class="card__desc">Өз атыңызды теріп немесе тізімнен таңдап, жеке ID мен тобыңызды растаңыз.</p>
+        <div id="student-register-card" class="card">
+          <h2 class="card__title">Оқушыны / студентті тіркеу және қатысуын белгілеу</h2>
+          <p class="card__desc">Өз атыңызды теріп немесе тізімнен таңдап, қатысуыңызды бірден растаңыз.</p>
+
+          <div id="qr-entry-banner" class="qr-banner" role="status">
+            <span id="qr-entry-text">QR-код арқылы кірдіңіз — тізімнен атыңызды таңдап тіркеліңіз.</span>
+            <span class="badge badge--ok">QR Расталды</span>
+          </div>
 
           <div class="group-filters" id="student-group-filters">
             <button type="button" class="chip-btn is-active" data-group="ALL">Барлық топ (75)</button>
@@ -533,11 +556,11 @@
 
           <div class="selected-box">
             <div>
-              <div style="font-size:12px;color:var(--muted);">Таңдалған студент</div>
+              <div style="font-size:12px;color:var(--muted);">Таңдалған оқушы / студент</div>
               <strong id="selected-name">—</strong>
               <div id="selected-meta" style="font-size:13px;color:var(--muted);">ID: — • Топ: —</div>
             </div>
-            <button type="button" id="confirm-attendance" class="btn btn--primary" disabled>Қатысуды растау</button>
+            <button type="button" id="confirm-attendance" class="btn btn--primary" disabled>Тіркелу / Қатысуды растау</button>
           </div>
         </div>
 
@@ -571,7 +594,7 @@
     <section id="panel-qr" class="tab-panel" hidden>
       <div class="card" style="max-width:640px;margin-inline:auto;text-align:center;">
         <h2 class="card__title">Сабаққа арналған ұзақ тұратын QR-код</h2>
-        <p class="card__desc">Телефон камерасымен QR-кодты түсіріп, сілтеме арқылы тікелей сайтқа өтіп, өз атыңызды белгілеңіз.</p>
+        <p class="card__desc">Телефон камерасымен QR-кодты түсіріп, сілтеме арқылы тікелей тіркелу бетіне өтіңіз.</p>
 
         <div class="qr-wrap">
           <canvas id="qr-canvas" width="260" height="260" aria-label="QR Code"></canvas>
@@ -582,7 +605,7 @@
         <div class="actions-row">
           <button id="refresh-qr-btn" type="button" class="btn btn--secondary">QR токенін жаңарту</button>
           <button id="download-qr-btn" type="button" class="btn btn--secondary">QR суретін жүктеу</button>
-          <button id="go-student-btn" type="button" class="btn btn--primary">Студент бетін ашу</button>
+          <button id="go-student-btn" type="button" class="btn btn--primary">Тіркелу бетін ашу</button>
         </div>
       </div>
     </section>
@@ -593,7 +616,7 @@
         <div class="card__header">
           <div>
             <h2 class="card__title">Қатысу журналы</h2>
-            <p class="card__desc" style="margin:0;">Бүгінгі келген және кешіккен студенттер тізімі мен көрсеткіштері</p>
+            <p class="card__desc" style="margin:0;">Бүгінгі тіркелген, келген және кешіккен студенттер тізімі</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" id="export-csv-btn" class="btn btn--primary">CSV жүктеу</button>
@@ -731,7 +754,8 @@
     let selectedStudentGroup = "ALL";
     let journalGroup = "ALL";
     let selectedStudent = null;
-    let qrToken = "S01";
+    let qrToken = "Q01";
+    let openedViaQR = false;
     let attendanceLog = [];
 
     try {
@@ -790,13 +814,19 @@
       showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 2600);
     }
 
-    function switchTab(target) {
+    function switchTab(target, shouldScroll = false) {
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("is-active", b.dataset.tab === target);
       });
       document.querySelectorAll(".tab-panel").forEach((panel) => {
         panel.hidden = panel.id !== `panel-${target}`;
       });
+      if (target === "student" && shouldScroll) {
+        const card = document.getElementById("student-register-card");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        const searchInput = document.getElementById("student-search");
+        if (searchInput) searchInput.focus();
+      }
       if (target === "qr") drawQRCode();
       if (target === "journal") renderJournal();
       if (target === "schedule") {
@@ -853,7 +883,7 @@
           selectedStudent = STUDENTS.find((x) => x.id === row.dataset.id) || null;
           document.getElementById("selected-name").textContent = selectedStudent ? selectedStudent.name : "—";
           document.getElementById("selected-meta").textContent = selectedStudent
-            ? `ID: ${selectedStudent.id} • Топ: ${selectedStudent.group}`
+            ? `ID: ${selectedStudent.id} • Топ: ${selectedStudent.group}${openedViaQR ? ` • QR: ${qrToken}` : ""}`
             : "ID: — • Топ: —";
           document.getElementById("confirm-attendance").disabled = !selectedStudent;
           renderStudents();
@@ -881,7 +911,7 @@
       } catch (_) {}
       renderJournal();
       renderGroupSchedule();
-      showToast(`${selectedStudent.name} — ${evalRes.status} (${hhmm})`);
+      showToast(`${selectedStudent.name} тіркелді — ${evalRes.status} (${hhmm})`);
     });
 
     document.querySelectorAll("#journal-group-filters .chip-btn").forEach((btn) => {
@@ -947,7 +977,6 @@
       showToast("Журнал тазаланды");
     });
 
-    // Нағыз ISO/IEC 18004 QR-код (Version 3, 29x29, Byte mode, ECC Low) генераторы
     function getQRUrl() {
       const base = window.location.href.split("?")[0].split("#")[0];
       return `${base}?q=${encodeURIComponent(qrToken)}`;
@@ -968,7 +997,6 @@
     function rsRemainder(data, ecLen) {
       let gen = [1];
       for (let i = 0; i < ecLen; i++) {
-        const root = gfMul(1, 1); // x + 2^i
         let factor = 1;
         for (let k = 0; k < i; k++) factor = gfMul(factor, 2);
         const next = new Array(gen.length + 1).fill(0);
@@ -1016,7 +1044,6 @@
       placeFinder(0, size - 7);
       placeFinder(size - 7, 0);
 
-      // Version 3 alignment pattern center at (22, 22)
       for (let r = -2; r <= 2; r++) {
         for (let c = -2; c <= 2; c++) {
           const rr = 22 + r, cc = 22 + c;
@@ -1026,26 +1053,23 @@
         }
       }
 
-      // Timing patterns
       for (let i = 8; i < size - 8; i++) {
         if (!reserved[6][i]) { matrix[6][i] = i % 2 === 0 ? 1 : 0; reserved[6][i] = true; }
         if (!reserved[i][6]) { matrix[i][6] = i % 2 === 0 ? 1 : 0; reserved[i][6] = true; }
       }
 
-      // Dark module & format info reservations
       matrix[size - 8][8] = 1;
       reserved[size - 8][8] = true;
       for (let i = 0; i < 9; i++) { reserved[8][i] = true; reserved[i][8] = true; }
       for (let i = size - 8; i < size; i++) { reserved[8][i] = true; reserved[i][8] = true; }
 
-      // Version 3-L capacity: 55 data bytes, 15 EC bytes = 70 bytes (560 bits)
       const maxDataBytes = 55;
       const rawBytes = [];
       for (let i = 0; i < text.length && rawBytes.length < maxDataBytes - 2; i++) {
         rawBytes.push(text.charCodeAt(i) & 0xff);
       }
 
-      const bits = [0, 1, 0, 0]; // Byte mode
+      const bits = [0, 1, 0, 0];
       const len = rawBytes.length;
       for (let b = 7; b >= 0; b--) bits.push((len >> b) & 1);
       for (const byte of rawBytes) {
@@ -1077,7 +1101,6 @@
         for (let b = 7; b >= 0; b--) allBits.push((byte >> b) & 1);
       }
 
-      // Place modules with Mask 0 ((r + c) % 2 === 0)
       let ptr = 0;
       let up = true;
       for (let col = size - 1; col >= 1; col -= 2) {
@@ -1095,7 +1118,6 @@
         up = !up;
       }
 
-      // ECC Low + Mask 0 format bits
       const fmt = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
       const coords = [
         [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
@@ -1159,7 +1181,7 @@
     });
 
     document.getElementById("go-student-btn").addEventListener("click", () => {
-      switchTab("student");
+      switchTab("student", true);
     });
 
     function renderSchedule() {
@@ -1249,8 +1271,13 @@
         const incomingQR = params.get("q") || params.get("qr");
         if (incomingQR) {
           qrToken = incomingQR;
-          switchTab("student");
-          showToast(`QR арқылы сайтқа кірдіңіз (${qrToken})`);
+          openedViaQR = true;
+          const banner = document.getElementById("qr-entry-banner");
+          const bannerText = document.getElementById("qr-entry-text");
+          if (banner) banner.classList.add("is-visible");
+          if (bannerText) bannerText.textContent = `QR-код (${qrToken}) арқылы кірдіңіз — тізімнен атыңызды таңдап тіркеліңіз.`;
+          switchTab("student", true);
+          showToast(`QR арқылы тіркелу бетіне өттіңіз (${qrToken})`);
         }
       } catch (_) {}
 
