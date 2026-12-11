@@ -440,4 +440,692 @@
     .progress-bar__fill {
       height: 100%;
       background: var(--primary);
-      border
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .kpis { grid-template-columns: 1fr; }
+      .clock-box__time { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <div class="brand__logo">SQ</div>
+        <div>
+          <h1 class="brand__title">SmartQR Attend Pro</h1>
+          <p class="brand__sub">Сабақ уақыты: 08:00 – 13:15 • 3 топ (75 студент)</p>
+        </div>
+      </div>
+
+      <div class="clock-box">
+        <span id="live-clock" class="clock-box__time">--:--</span>
+        <span id="period-badge" class="badge badge--info">Тексерілуде...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Бөлімдер">
+      <button type="button" class="tab-btn is-active" data-tab="student">Студентке кіру</button>
+      <button type="button" class="tab-btn" data-tab="qr">QR-код экраны</button>
+      <button type="button" class="tab-btn" data-tab="journal">Журнал және есеп</button>
+      <button type="button" class="tab-btn" data-tab="schedule">Кесте (08:00–13:15)</button>
+    </nav>
+
+    <div class="sim-bar">
+      <span class="sim-bar__label">Уақыт симуляторы:</span>
+      <button type="button" class="chip-btn is-active" data-sim="live">Нақты уақыт</button>
+      <button type="button" class="chip-btn" data-sim="08:05">08:05 (Келді)</button>
+      <button type="button" class="chip-btn" data-sim="08:20">08:20 (Кешікті)</button>
+      <button type="button" class="chip-btn" data-sim="10:00">10:00 (2-пар)</button>
+      <button type="button" class="chip-btn" data-sim="13:30">13:30 (Аяқталды)</button>
+    </div>
+
+    <!-- 1. Студентке кіру -->
+    <section id="panel-student" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card__title">Студенттің қатысуын белгілеу</h2>
+          <p class="card__desc">Өз атыңызды теріп немесе тізімнен таңдап, жеке ID мен тобыңызды растаңыз.</p>
+
+          <div class="group-filters" id="student-group-filters">
+            <button type="button" class="chip-btn is-active" data-group="ALL">Барлық топ (75)</button>
+            <button type="button" class="chip-btn" data-group="CS-26-01">CS-26-01 (25)</button>
+            <button type="button" class="chip-btn" data-group="CS-26-02">CS-26-02 (25)</button>
+            <button type="button" class="chip-btn" data-group="CS-26-03">CS-26-03 (25)</button>
+          </div>
+
+          <input id="student-search" class="search-input" type="search" placeholder="Аты-жөні немесе ID бойынша іздеу..." />
+
+          <div id="student-list" class="student-list" role="listbox" aria-label="Студенттер тізімі"></div>
+
+          <div class="selected-box">
+            <div>
+              <div style="font-size:12px;color:var(--muted);">Таңдалған студент</div>
+              <strong id="selected-name">—</strong>
+              <div id="selected-meta" style="font-size:13px;color:var(--muted);">ID: — • Топ: —</div>
+            </div>
+            <button type="button" id="confirm-attendance" class="btn btn--primary" disabled>Қатысуды растау</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card__title">Ағымдағы кезең және ереже</h2>
+          <p id="current-period-summary" class="card__desc">Кесте ережесі бойынша автоматты тексеру жүреді.</p>
+
+          <ul class="rule-list">
+            <li class="rule-box">
+              <span class="badge badge--ok">Келгені</span>
+              <div style="margin-top:6px;">Әр пар басталғаннан кейінгі алғашқы 10 минут ішінде белгіленсе.</div>
+            </li>
+            <li class="rule-box">
+              <span class="badge badge--warn">Кешіккені</span>
+              <div style="margin-top:6px;">Пар басталғаннан 10 минуттан кейін белгіленсе.</div>
+            </li>
+            <li class="rule-box">
+              <span class="badge badge--info">Үзілістер</span>
+              <div style="margin-top:6px;">Пар 90 мин (45 мин + 5 мин үзіліс + 45 мин); 1-пардан кейін 10 мин, 2-пардан кейін 20 мин үзіліс.</div>
+            </li>
+            <li class="rule-box">
+              <strong>13:15-тен кейін</strong>
+              <div style="margin-top:4px;">«Сабақ уақытысы бітті» мәртебесі шығады, жаңа белгілеу жабылмайды.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QR-код экраны -->
+    <section id="panel-qr" class="tab-panel" hidden>
+      <div class="card" style="max-width:640px;margin-inline:auto;text-align:center;">
+        <h2 class="card__title">Сабаққа арналған ұзақ тұратын QR-код</h2>
+        <p class="card__desc">QR-код экранда үнемі көрініп тұрады. Студенттер токенді көріп немесе сілтеме арқылы белгілеу бетіне өте алады.</p>
+
+        <div class="qr-wrap">
+          <canvas id="qr-canvas" width="240" height="240" aria-label="QR Code"></canvas>
+          <div id="qr-token-text" style="font-size:13px;font-weight:700;color:var(--text);"></div>
+          <a id="qr-link-preview" href="#" style="font-size:12px;color:var(--primary);word-break:break-all;"></a>
+        </div>
+
+        <div class="actions-row">
+          <button id="refresh-qr-btn" type="button" class="btn btn--secondary">QR токенін жаңарту</button>
+          <button id="download-qr-btn" type="button" class="btn btn--secondary">QR суретін жүктеу</button>
+          <button id="go-student-btn" type="button" class="btn btn--primary">Студент бетін ашу</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Журнал және есеп -->
+    <section id="panel-journal" class="tab-panel" hidden>
+      <div class="card">
+        <div class="card__header">
+          <div>
+            <h2 class="card__title">Қатысу журналы</h2>
+            <p class="card__desc" style="margin:0;">Бүгінгі келген және кешіккен студенттер тізімі мен көрсеткіштері</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="export-csv-btn" class="btn btn--primary">CSV жүктеу</button>
+            <button type="button" id="clear-log-btn" class="btn btn--secondary">Журналды тазалау</button>
+          </div>
+        </div>
+
+        <div class="group-filters" id="journal-group-filters">
+          <button type="button" class="chip-btn is-active" data-group="ALL">Барлық топ</button>
+          <button type="button" class="chip-btn" data-group="CS-26-01">CS-26-01</button>
+          <button type="button" class="chip-btn" data-group="CS-26-02">CS-26-02</button>
+          <button type="button" class="chip-btn" data-group="CS-26-03">CS-26-03</button>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div id="kpi-total" class="kpi__num">75</div>
+            <div class="kpi__label">Студент саны</div>
+          </div>
+          <div class="kpi">
+            <div id="kpi-present" class="kpi__num" style="color:var(--ok-text);">0</div>
+            <div class="kpi__label">Келгені</div>
+          </div>
+          <div class="kpi">
+            <div id="kpi-late" class="kpi__num" style="color:var(--warn-text);">0</div>
+            <div class="kpi__label">Кешіккені</div>
+          </div>
+          <div class="kpi">
+            <div id="kpi-rate" class="kpi__num" style="color:var(--primary);">0%</div>
+            <div class="kpi__label">Қатысу үлесі</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Аты-жөні</th>
+                <th>Топ</th>
+                <th>Пар</th>
+                <th>Уақыты</th>
+                <th>Күйі</th>
+              </tr>
+            </thead>
+            <tbody id="journal-tbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--muted);">Әзірге жазбалар жоқ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Кесте -->
+    <section id="panel-schedule" class="tab-panel" hidden>
+      <div class="card">
+        <h2 class="card__title">Күндізгі кесте (08:00 – 13:15)</h2>
+        <p class="card__desc">Ағымдағы кезең көк түспен ерекшеленіп көрсетіледі.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Кезең</th>
+                <th>Уақыты</th>
+                <th>Ұзақтығы</th>
+                <th>Ескертпе</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <div>
+            <h2 class="card__title">Топтар бойынша сабақ және қатысу кестесі</h2>
+            <p class="card__desc" style="margin:0;">Әр топтың ағымдағы кезеңдегі қатысу көрсеткіштері (әр топта 25 студент).</p>
+          </div>
+          <span id="group-schedule-period" class="badge badge--info">Кезең</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Топ</th>
+                <th>Студент саны</th>
+                <th>Аудитория</th>
+                <th>Келгені</th>
+                <th>Кешіккені</th>
+                <th>Белгіленбегені</th>
+                <th>Қатысу үлесі</th>
+              </tr>
+            </thead>
+            <tbody id="group-schedule-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const GROUPS = [
+      { code: "CS-26-01", room: "Ауд. 201" },
+      { code: "CS-26-02", room: "Ауд. 204" },
+      { code: "CS-26-03", room: "Ауд. 302" }
+    ];
+    const FIRST_NAMES = ["Айдана", "Нұрсұлтан", "Диас", "Аружан", "Ернар", "Мадина", "Санжар", "Әнел", "Темірлан", "Алина", "Бағдат", "Жансая", "Мирас", "Камила", "Данияр", "Інжу", "Азамат", "Томирис", "Рамазан", "Сезім", "Бекзат", "Ақбота", "Нұрасыл", "Айзере", "Әлихан"];
+    const LAST_NAMES = ["Серікбай", "Төлеген", "Мұрат", "Қасым", "Оспан", "Нұрлан", "Сәбит", "Ахмет", "Жұмабай", "Кәрім", "Байзақ", "Есенов", "Талғат", "Әбдіров", "Сағындық", "Мәлік", "Құрман", "Болат", "Досжан", "Нәби", "Өмірзақ", "Тұрсын", "Аманжол", "Рахмет", "Қалиев"];
+
+    const STUDENTS = [];
+    GROUPS.forEach((grp, gIdx) => {
+      for (let i = 0; i < 25; i++) {
+        const num = String(gIdx * 25 + i + 1).padStart(3, "0");
+        STUDENTS.push({
+          id: `STU-${num}`,
+          name: `${LAST_NAMES[(i + gIdx * 5) % LAST_NAMES.length]} ${FIRST_NAMES[(i * 3 + gIdx) % FIRST_NAMES.length]}`,
+          group: grp.code
+        });
+      }
+    });
+
+    const SCHEDULE = [
+      { id: "p1", label: "1-пар", start: "08:00", end: "09:30", dur: "90 мин (45+5+45)", note: "Алғашқы 10 мин (08:00–08:10) — Келгені" },
+      { id: "b1", label: "Үзіліс", start: "09:30", end: "09:40", dur: "10 мин", note: "1-пардан кейінгі үзіліс" },
+      { id: "p2", label: "2-пар", start: "09:40", end: "11:10", dur: "90 мин (45+5+45)", note: "Алғашқы 10 мин (09:40–09:50) — Келгені" },
+      { id: "b2", label: "Үзіліс", start: "11:10", end: "11:30", dur: "20 мин", note: "2-пардан кейінгі үзіліс" },
+      { id: "p3", label: "3-пар", start: "11:30", end: "13:15", dur: "105 мин", note: "Алғашқы 10 мин (11:30–11:40) — Келгені" }
+    ];
+
+    let simMode = "live";
+    let selectedStudentGroup = "ALL";
+    let journalGroup = "ALL";
+    let selectedStudent = null;
+    let qrToken = "SQ-2026-SESSION-01";
+    let attendanceLog = [];
+
+    try {
+      attendanceLog = JSON.parse(localStorage.getItem("smartqr_log_v1") || "[]");
+      if (!Array.isArray(attendanceLog)) attendanceLog = [];
+    } catch (_) {
+      attendanceLog = [];
+    }
+
+    const toMinutes = (hhmm) => {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    };
+
+    function getCurrentHHMM() {
+      if (simMode !== "live") return simMode;
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function evaluateTime(hhmm) {
+      const mins = toMinutes(hhmm);
+      const p1Start = toMinutes("08:00"), p1End = toMinutes("09:30");
+      const b1End = toMinutes("09:40");
+      const p2Start = toMinutes("09:40"), p2End = toMinutes("11:10");
+      const b2End = toMinutes("11:30");
+      const p3Start = toMinutes("11:30"), p3End = toMinutes("13:15");
+
+      if (mins < p1Start) {
+        return { period: "Сабақ басталған жоқ", status: "Келгені", badge: "info", afterEnd: false };
+      }
+      if (mins >= p1Start && mins < p1End) {
+        return { period: "1-пар", status: mins <= p1Start + 10 ? "Келгені" : "Кешіккені", badge: mins <= p1Start + 10 ? "ok" : "warn", afterEnd: false };
+      }
+      if (mins >= p1End && mins < b1End) {
+        return { period: "Үзіліс (1-пардан кейін)", status: "Кешіккені", badge: "info", afterEnd: false };
+      }
+      if (mins >= p2Start && mins < p2End) {
+        return { period: "2-пар", status: mins <= p2Start + 10 ? "Келгені" : "Кешіккені", badge: mins <= p2Start + 10 ? "ok" : "warn", afterEnd: false };
+      }
+      if (mins >= p2End && mins < b2End) {
+        return { period: "Үзіліс (2-пардан кейін)", status: "Кешіккені", badge: "info", afterEnd: false };
+      }
+      if (mins >= p3Start && mins <= p3End) {
+        return { period: "3-пар", status: mins <= p3Start + 10 ? "Келгені" : "Кешіккені", badge: mins <= p3Start + 10 ? "ok" : "warn", afterEnd: false };
+      }
+      return { period: "Сабақ уақытысы бітті", status: "Кешіккені", badge: "warn", afterEnd: true };
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("is-visible");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.tab === target);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.hidden = panel.id !== `panel-${target}`;
+      });
+      if (target === "qr") drawQRCode();
+      if (target === "journal") renderJournal();
+      if (target === "schedule") {
+        renderSchedule();
+        renderGroupSchedule();
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".sim-bar .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sim-bar .chip-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        simMode = btn.dataset.sim;
+        updateClockAndStatus();
+      });
+    });
+
+    document.querySelectorAll("#student-group-filters .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#student-group-filters .chip-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        selectedStudentGroup = btn.dataset.group;
+        renderStudents();
+      });
+    });
+
+    document.getElementById("student-search").addEventListener("input", renderStudents);
+
+    function renderStudents() {
+      const q = document.getElementById("student-search").value.trim().toLowerCase();
+      const listEl = document.getElementById("student-list");
+      const filtered = STUDENTS.filter((s) => {
+        const matchGroup = selectedStudentGroup === "ALL" || s.group === selectedStudentGroup;
+        const matchQuery = !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+        return matchGroup && matchQuery;
+      });
+
+      listEl.innerHTML = filtered.map((s) => {
+        const isSel = selectedStudent && selectedStudent.id === s.id;
+        return `
+          <button type="button" class="student-item ${isSel ? "is-selected" : ""}" data-id="${s.id}">
+            <span><strong>${s.name}</strong> <span style="color:var(--muted);font-size:12px;">(${s.id})</span></span>
+            <span class="badge badge--info">${s.group}</span>
+          </button>
+        `;
+      }).join("") || `<div style="padding:16px;text-align:center;color:var(--muted);">Студент табылмады</div>`;
+
+      listEl.querySelectorAll(".student-item").forEach((row) => {
+        row.addEventListener("click", () => {
+          selectedStudent = STUDENTS.find((x) => x.id === row.dataset.id) || null;
+          document.getElementById("selected-name").textContent = selectedStudent ? selectedStudent.name : "—";
+          document.getElementById("selected-meta").textContent = selectedStudent
+            ? `ID: ${selectedStudent.id} • Топ: ${selectedStudent.group}`
+            : "ID: — • Топ: —";
+          document.getElementById("confirm-attendance").disabled = !selectedStudent;
+          renderStudents();
+        });
+      });
+    }
+
+    document.getElementById("confirm-attendance").addEventListener("click", () => {
+      if (!selectedStudent) return;
+      const hhmm = getCurrentHHMM();
+      const evalRes = evaluateTime(hhmm);
+
+      const entry = {
+        id: selectedStudent.id,
+        name: selectedStudent.name,
+        group: selectedStudent.group,
+        period: evalRes.period,
+        time: hhmm,
+        status: evalRes.status
+      };
+
+      attendanceLog = [entry, ...attendanceLog];
+      try {
+        localStorage.setItem("smartqr_log_v1", JSON.stringify(attendanceLog));
+      } catch (_) {}
+      renderJournal();
+      renderGroupSchedule();
+      showToast(`${selectedStudent.name} — ${evalRes.status} (${hhmm})`);
+    });
+
+    document.querySelectorAll("#journal-group-filters .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#journal-group-filters .chip-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        journalGroup = btn.dataset.group;
+        renderJournal();
+      });
+    });
+
+    function renderJournal() {
+      const rows = journalGroup === "ALL"
+        ? attendanceLog
+        : attendanceLog.filter((r) => r.group === journalGroup);
+
+      const totalGroupStudents = journalGroup === "ALL" ? STUDENTS.length : 25;
+      const presentCount = rows.filter((r) => r.status === "Келгені").length;
+      const lateCount = rows.filter((r) => r.status === "Кешіккені").length;
+      const uniqueMarked = new Set(rows.map((r) => r.id)).size;
+      const rate = Math.min(100, Math.round((uniqueMarked / totalGroupStudents) * 100));
+
+      document.getElementById("kpi-total").textContent = totalGroupStudents;
+      document.getElementById("kpi-present").textContent = presentCount;
+      document.getElementById("kpi-late").textContent = lateCount;
+      document.getElementById("kpi-rate").textContent = `${rate}%`;
+
+      const tbody = document.getElementById("journal-tbody");
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td>${r.id}</td>
+          <td>${r.name}</td>
+          <td>${r.group}</td>
+          <td>${r.period}</td>
+          <td>${r.time}</td>
+          <td><span class="badge ${r.status === "Келгені" ? "badge--ok" : "badge--warn"}">${r.status}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted);">Әзірге жазбалар жоқ</td></tr>`;
+    }
+
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const header = ["ID", "Аты-жөні", "Топ", "Пар", "Уақыты", "Күйі"];
+      const lines = [header.join(","), ...attendanceLog.map((r) =>
+        [r.id, `"${r.name}"`, r.group, `"${r.period}"`, r.time, `"${r.status}"`].join(",")
+      )];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "smartqr-attendance.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV файлы жүктелді");
+    });
+
+    document.getElementById("clear-log-btn").addEventListener("click", () => {
+      attendanceLog = [];
+      try {
+        localStorage.removeItem("smartqr_log_v1");
+      } catch (_) {}
+      renderJournal();
+      renderGroupSchedule();
+      showToast("Журнал тазаланды");
+    });
+
+    function getQRUrl() {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?qr=${encodeURIComponent(qrToken)}`;
+    }
+
+    function drawQRCode() {
+      const canvas = document.getElementById("qr-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const size = 21;
+      const quiet = 2;
+      const total = size + quiet * 2;
+      const cell = Math.floor(canvas.width / total);
+      const offset = Math.floor((canvas.width - cell * total) / 2);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      let seed = 2166136261;
+      for (let i = 0; i < qrToken.length; i++) {
+        seed ^= qrToken.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      const drawFinder = (sr, sc) => {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            ctx.fillStyle = (border || center) ? "#0f172a" : "#ffffff";
+            ctx.fillRect(offset + (sc + c + quiet) * cell, offset + (sr + r + quiet) * cell, cell, cell);
+          }
+        }
+      };
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c)) continue;
+          const v = Math.abs((seed + r * 73 + c * 137 + r * c * 19) % 7);
+          ctx.fillStyle = v % 2 === 0 ? "#0f172a" : "#ffffff";
+          ctx.fillRect(offset + (c + quiet) * cell, offset + (r + quiet) * cell, cell, cell);
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      const url = getQRUrl();
+      document.getElementById("qr-token-text").textContent = `Белсенді токен: ${qrToken}`;
+      const previewLink = document.getElementById("qr-link-preview");
+      previewLink.href = url;
+      previewLink.textContent = url;
+    }
+
+    document.getElementById("refresh-qr-btn").addEventListener("click", () => {
+      qrToken = `SQ-${Date.now().toString(36).toUpperCase()}`;
+      drawQRCode();
+      showToast("QR токені жаңартылды");
+    });
+
+    document.getElementById("download-qr-btn").addEventListener("click", () => {
+      const canvas = document.getElementById("qr-canvas");
+      const link = document.createElement("a");
+      link.download = `smartqr-${qrToken}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("QR суреті (.png) жүктелді");
+    });
+
+    document.getElementById("go-student-btn").addEventListener("click", () => {
+      switchTab("student");
+    });
+
+    function renderSchedule() {
+      const hhmm = getCurrentHHMM();
+      const mins = toMinutes(hhmm);
+      const tbody = document.getElementById("schedule-tbody");
+      tbody.innerHTML = SCHEDULE.map((item) => {
+        const active = mins >= toMinutes(item.start) && mins <= toMinutes(item.end);
+        return `
+          <tr class="schedule-row ${active ? "is-current" : ""}">
+            <td>${item.label}</td>
+            <td>${item.start} – ${item.end}</td>
+            <td>${item.dur}</td>
+            <td>${item.note}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderGroupSchedule() {
+      const hhmm = getCurrentHHMM();
+      const info = evaluateTime(hhmm);
+      document.getElementById("group-schedule-period").textContent = `${info.period} (${hhmm})`;
+
+      const tbody = document.getElementById("group-schedule-tbody");
+      tbody.innerHTML = GROUPS.map((grp) => {
+        const groupStudents = STUDENTS.filter((s) => s.group === grp.code);
+        const total = groupStudents.length;
+        const latestByStudent = new Map();
+
+        attendanceLog
+          .filter((r) => r.group === grp.code)
+          .forEach((r) => {
+            if (!latestByStudent.has(r.id)) {
+              latestByStudent.set(r.id, r.status);
+            }
+          });
+
+        let present = 0;
+        let late = 0;
+        latestByStudent.forEach((st) => {
+          if (st === "Келгені") present += 1;
+          else late += 1;
+        });
+
+        const marked = latestByStudent.size;
+        const absent = Math.max(0, total - marked);
+        const rate = Math.min(100, Math.round((marked / total) * 100));
+
+        return `
+          <tr>
+            <td><strong>${grp.code}</strong></td>
+            <td>${total}</td>
+            <td>${grp.room}</td>
+            <td><span class="badge badge--ok">${present}</span></td>
+            <td><span class="badge badge--warn">${late}</span></td>
+            <td>${absent}</td>
+            <td>
+              <span class="progress-bar"><span class="progress-bar__fill" style="width:${rate}%;"></span></span>
+              <strong>${rate}%</strong>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function updateClockAndStatus() {
+      const hhmm = getCurrentHHMM();
+      const info = evaluateTime(hhmm);
+      document.getElementById("live-clock").textContent = hhmm;
+
+      const badge = document.getElementById("period-badge");
+      badge.textContent = info.period;
+      badge.className = `badge badge--${info.badge}`;
+
+      document.getElementById("current-period-summary").innerHTML = info.afterEnd
+        ? `Ағымдағы уақыт: <strong>${hhmm}</strong>. <strong>Сабақ уақытысы бітті</strong> — белгілеу жабылмайды (мәртебе: <em>${info.status}</em>).`
+        : `Ағымдағы кезең: <strong>${info.period}</strong> (${hhmm}). Белгілегенде <strong>«${info.status}»</strong> мәртебесі қойылады.`;
+
+      renderSchedule();
+      renderGroupSchedule();
+    }
+
+    (function init() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const incomingQR = params.get("qr");
+        if (incomingQR) {
+          qrToken = incomingQR;
+          switchTab("student");
+          showToast(`QR арқылы қосылды (${qrToken})`);
+        }
+      } catch (_) {}
+
+      renderStudents();
+      renderJournal();
+      updateClockAndStatus();
+      drawQRCode();
+      setInterval(() => {
+        if (simMode === "live") updateClockAndStatus();
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
