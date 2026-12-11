@@ -3,446 +3,248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartQR Attend Pro — Сабаққа Қатысу Жүйесі</title>
+  <title>SmartQR Attend Pro</title>
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --info-bg: #e0f2fe;
-      --info-text: #075985;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
     }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-
-    /* Topbar */
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .topbar__inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 16px;
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
       align-items: center;
       gap: 12px;
     }
-
-    .brand__logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), #0ea5e9);
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-    }
-
-    .brand__title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .brand__sub {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .clock-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+    h1 { margin: 0; font-size: 20px; }
+    .sub { margin: 2px 0 0; font-size: 13px; color: #64748b; }
+    .clock {
+      background: #eff6ff;
+      color: #1d4ed8;
       padding: 8px 14px;
-      border-radius: 12px;
-    }
-
-    .clock-box__time {
-      font-size: 18px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .badge--ok { background: var(--ok-bg); color: var(--ok-text); }
-    .badge--warn { background: var(--warn-bg); color: var(--warn-text); }
-    .badge--info { background: var(--info-bg); color: var(--info-text); }
-
-    /* Navigation Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 18px 0 20px;
-    }
-
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 16px;
       border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .tab-btn.is-active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    /* Sim bar */
-    .sim-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
-
-    .sim-bar__label {
       font-weight: 700;
-      color: var(--muted);
-      margin-right: 4px;
+      font-size: 15px;
     }
-
-    .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+    .wrap {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
     }
-
-    .chip-btn:hover, .chip-btn.is-active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Cards & Layout */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-
-    .card__header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .card__title {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .card__desc {
-      margin: 0 0 16px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .group-filters {
+    .nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-
-    .student-list {
-      max-height: 330px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
       margin-bottom: 16px;
     }
-
-    .student-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border: none;
-      border-bottom: 1px solid var(--border);
-      background: #fff;
-      text-align: left;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .student-item:last-child {
-      border-bottom: none;
-    }
-
-    .student-item:hover {
-      background: var(--surface-alt);
-    }
-
-    .student-item.is-selected {
-      background: var(--primary-soft);
-    }
-
-    .selected-box {
-      background: var(--surface-alt);
-      border: 1px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-size: 14px;
+    .tab-btn {
+      padding: 9px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
-      transition: 0.15s ease;
     }
-
-    .btn--primary {
-      background: var(--primary);
-      color: #fff;
+    .tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
     }
-
-    .btn--primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn--primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn--secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn--secondary:hover {
-      border-color: #94a3b8;
-    }
-
-    .rule-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 12px;
-    }
-
-    .rule-box {
-      padding: 12px 14px;
+    .sim {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      font-size: 14px;
-    }
-
-    /* QR section */
-    .qr-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 0;
-    }
-
-    .qr-wrap canvas {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      padding: 8px;
-    }
-
-    .actions-row {
+      padding: 10px 14px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    /* KPIs & Table */
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .kpi {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .kpi__num {
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    .kpi__label {
+      gap: 8px;
+      align-items: center;
       font-size: 13px;
-      color: var(--muted);
     }
-
-    .table-wrap {
-      overflow-x: auto;
+    .sim-btn {
+      padding: 5px 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
     }
-
+    .sim-btn.active {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 10px; font-size: 17px; }
+    select, input {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn.gray { background: #475569; }
+    .btn.gray:hover { background: #334155; }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
     }
-
     th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 9px 10px;
       text-align: left;
     }
-
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-    }
-
-    .schedule-row.is-current {
-      background: var(--info-bg);
+    th { background: #f8fafc; }
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
       font-weight: 600;
+      display: none;
     }
-
-    .progress-bar {
-      width: 110px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
+    .qr-box {
       display: inline-block;
-      vertical-align: middle;
-      margin-right: 8px;
+      padding: 14px;
+      border: 2px solid #0f172a;
+      border-radius: 12px;
+      background: #ffffff;
+      margin: 10px 0;
     }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SmartQR Attend Pro</h1>
+      <p class="sub">Сабақ кестесі: 08:00 – 13:15 • Топтар: CS-26-01, CS-26-02, CS-26-03</p>
+    </div>
+    <div class="clock" id="clockBox">08:05 • 1-пар</div>
+  </header>
 
-    .progress-bar__fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+  <div class="wrap">
+    <div class="nav">
+      <button type="button" class="tab-btn active" onclick="openTab('tab-attend', this)">Студентке кіру</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab-qr', this)">QR-код экраны</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab-journal', this)">Журнал</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab-schedule', this)">Кесте</button>
+    </div>
 
-    .toast {
-      position: fixed;
+    <div class="sim">
+      <strong>Уақыт:</strong>
+      <button type="button" class="sim-btn active" onclick="setSim('08:05', this)">08:05 (Келді)</button>
+      <button type="button" class="sim-btn" onclick="setSim('08:20', this)">08:20 (Кешікті)</button>
+      <button type="button" class="sim-btn" onclick="setSim('10:00', this)">10:00 (2-пар)</button>
+      <button type="button" class="sim-btn" onclick="setSim('13:30', this)">13:30 (Аяқталды)</button>
+    </div>
+
+    <!-- 1. Қатысу белгілеу -->
+    <div id="tab-attend" class="card">
+      <h2>Студенттің қатысуын белгілеу</h2>
+      <div class="row">
+        <select id="groupSelect" onchange="fillStudents()">
+          <option value="CS-26-01">CS-26-01</option>
+          <option value="CS-26-02">CS-26-02</option>
+          <option value="CS-26-03">CS-26-03</option>
+        </select>
+        <select id="studentSelect"></select>
+        <button type="button" class="btn" onclick="markAttendance()">Қатысуды растау</button>
+      </div>
+      <div id="attendMsg" class="msg"></div>
+    </div>
+
+    <!-- 2. QR экран -->
+    <div id="tab-qr" class="card" style="display:none; text-align:center;">
+      <h2>Сабаққа арналған QR-код</h2>
+      <div class="qr-box">
+        <canvas id="qrCanvas" width="180" height="180"></canvas>
+      </div>
+      <p id="qrToken" class="sub">Токен: SQ-2026-01</p>
+      <div class="row" style="justify-content:center; margin-top:10px;">
+        <button type="button" class="btn gray" onclick="newToken()">Токенді жаңарту</button>
+        <button type="button" class="btn" onclick="downloadQR()">PNG жүктеу</button>
+      </div>
+    </div>
+
+    <!-- 3. Журнал -->
+    <div id="tab-journal" class="card" style="display:none;">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">Қатысу журналы</h2>
+        <div class="row" style="margin:0;">
+          <button type="button" class="btn" onclick="exportCSV()">CSV жүктеу</button>
+          <button type="button" class="btn gray" onclick="clearJournal()">Тазалау</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Аты-жөні</th>
+            <th>Топ</th>
+            <th>Уақыты</th>
+            <th>Күйі</th>
+          </tr>
+        </thead>
+        <tbody id="journalBody">
+          <tr><td colspan="5">Әзірге жазбалар жоқ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4. Кесте -->
+    <div id="tab-schedule" class="card" style="display:none;">
+      <h2>Күндізгі сабақ кестесі (08:00 – 13:15)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Кезең</th>
+            <th>Уақыты</th>
+            <th>Ереже</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1-пар</td><td>08:00 – 09:30</td><td>08:00–08:10 Келгені, кейін Кешіккені</td></tr>
+          <tr><td>Үзіліс</td><td>09:30 – 09:40</td><td>10 минут</td></tr>
+          <tr><td>2-пар</td><td>09:40 – 11:10</td><td>09:40–09:50 Келгені, кейін Кешіккені</td></tr>
+          <tr><td>Үзіліс</td><td>11:10 – 11:30</td><td>20 минут</td></tr>
+          <tr><td>3-пар</td><td>11:30 – 13:15</td><td>11:30–11:40 Келгені, кейін Кешіккені</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const names = ["Айдана Серікбай", "Диас Мұрат", "Аружан Қасым", "Ернар Оспан", "Мадина Нұрлан"];
+    let currentTime = "08:05";
+    let token = "SQ-2026-01";
+    let logs = [];
+
+    function getStatusInfo(t) {
+      const [h, m] = t.split(":").map(Number);
+      const mins = h * 60 + m;
+      if (mins < 480) return
