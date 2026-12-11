@@ -202,7 +202,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow);
       margin-bottom: 20px;
     }
@@ -246,73 +246,95 @@
       display: flex;
     }
 
-    .group-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+    .field-group {
+      margin-bottom: 14px;
     }
 
-    .search-input {
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input-control, .select-control {
       width: 100%;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 14px;
-      margin-bottom: 12px;
+      background: #fff;
+      color: var(--text);
     }
 
-    .search-input:focus {
+    .input-control:focus, .select-control:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
-    .student-list {
-      max-height: 320px;
-      overflow-y: auto;
+    .group-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .selected-summary {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 16px;
-    }
-
-    .student-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border: none;
-      border-bottom: 1px solid var(--border);
-      background: #fff;
-      text-align: left;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .student-item:last-child {
-      border-bottom: none;
-    }
-
-    .student-item:hover {
-      background: var(--surface-alt);
-    }
-
-    .student-item.is-selected {
-      background: var(--primary-soft);
-    }
-
-    .selected-box {
-      background: var(--surface-alt);
-      border: 1px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      margin-top: 14px;
+    }
+
+    .status-alert {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .status-alert.is-visible {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recent-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .recent-box__title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 6px;
     }
 
     .btn {
@@ -320,7 +342,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 10px;
       border: 1px solid transparent;
       font-size: 14px;
@@ -444,24 +466,6 @@
       font-weight: 600;
     }
 
-    .progress-bar {
-      width: 110px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-      display: inline-block;
-      vertical-align: middle;
-      margin-right: 8px;
-    }
-
-    .progress-bar__fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
     .toast {
       position: fixed;
       right: 16px;
@@ -535,32 +539,50 @@
     <section id="panel-student" class="tab-panel">
       <div class="grid-2">
         <div id="student-register-card" class="card">
-          <h2 class="card__title">Оқушыны / студентті тіркеу және қатысуын белгілеу</h2>
-          <p class="card__desc">Өз атыңызды теріп немесе тізімнен таңдап, қатысуыңызды бірден растаңыз.</p>
+          <h2 class="card__title">Студентті оңай тіркеу</h2>
+          <p class="card__desc">1) Топты таңдаңыз → 2) Атыңызды таңдаңыз → 3) Тіркелу батырмасын басыңыз. Дерек бірден журналға түседі.</p>
 
           <div id="qr-entry-banner" class="qr-banner" role="status">
-            <span id="qr-entry-text">QR-код арқылы кірдіңіз — тізімнен атыңызды таңдап тіркеліңіз.</span>
+            <span id="qr-entry-text">QR-код арқылы кірдіңіз — атыңызды таңдап тіркеліңіз.</span>
             <span class="badge badge--ok">QR Расталды</span>
           </div>
 
-          <div class="group-filters" id="student-group-filters">
+          <div class="group-pills" id="student-group-filters">
             <button type="button" class="chip-btn is-active" data-group="ALL">Барлық топ (75)</button>
             <button type="button" class="chip-btn" data-group="CS-26-01">CS-26-01 (25)</button>
             <button type="button" class="chip-btn" data-group="CS-26-02">CS-26-02 (25)</button>
             <button type="button" class="chip-btn" data-group="CS-26-03">CS-26-03 (25)</button>
           </div>
 
-          <input id="student-search" class="search-input" type="search" placeholder="Аты-жөні немесе ID бойынша іздеу..." />
+          <div class="field-group">
+            <label for="student-search" class="field-label">Аты-жөні немесе ID бойынша іздеу (міндетті емес)</label>
+            <input id="student-search" class="input-control" type="search" placeholder="Мысалы: Серікбай немесе STU-001..." />
+          </div>
 
-          <div id="student-list" class="student-list" role="listbox" aria-label="Студенттер тізімі"></div>
+          <div class="field-group">
+            <label for="student-select" class="field-label">Студентті таңдаңыз</label>
+            <select id="student-select" class="select-control" aria-label="Студентті таңдау"></select>
+          </div>
 
-          <div class="selected-box">
+          <div class="selected-summary">
             <div>
-              <div style="font-size:12px;color:var(--muted);">Таңдалған оқушы / студент</div>
+              <div style="font-size:12px;color:var(--muted);">Таңдалған студент</div>
               <strong id="selected-name">—</strong>
               <div id="selected-meta" style="font-size:13px;color:var(--muted);">ID: — • Топ: —</div>
             </div>
-            <button type="button" id="confirm-attendance" class="btn btn--primary" disabled>Тіркелу / Қатысуды растау</button>
+            <button type="button" id="confirm-attendance" class="btn btn--primary" disabled>Тіркелу / Қатысуды белгілеу</button>
+          </div>
+
+          <div id="register-success-box" class="status-alert" role="status">
+            <span id="register-success-text"></span>
+            <button type="button" id="open-journal-btn" class="btn btn--secondary" style="padding:6px 12px;font-size:12px;">Журналды көру</button>
+          </div>
+
+          <div class="recent-box">
+            <div class="recent-box__title">Соңғы тіркелгендер (журналмен байланысқан)</div>
+            <div id="recent-registered-list">
+              <div style="font-size:13px;color:var(--muted);">Әзірге ешкім тіркелген жоқ</div>
+            </div>
           </div>
         </div>
 
@@ -616,7 +638,7 @@
         <div class="card__header">
           <div>
             <h2 class="card__title">Қатысу журналы</h2>
-            <p class="card__desc" style="margin:0;">Бүгінгі тіркелген, келген және кешіккен студенттер тізімі</p>
+            <p class="card__desc" style="margin:0;">Тіркелген, келген және кешіккен студенттер тізімі</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" id="export-csv-btn" class="btn btn--primary">CSV жүктеу</button>
@@ -624,7 +646,7 @@
           </div>
         </div>
 
-        <div class="group-filters" id="journal-group-filters">
+        <div class="group-pills" id="journal-group-filters">
           <button type="button" class="chip-btn is-active" data-group="ALL">Барлық топ</button>
           <button type="button" class="chip-btn" data-group="CS-26-01">CS-26-01</button>
           <button type="button" class="chip-btn" data-group="CS-26-02">CS-26-02</button>
@@ -686,33 +708,6 @@
               </tr>
             </thead>
             <tbody id="schedule-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card__header">
-          <div>
-            <h2 class="card__title">Топтар бойынша сабақ және қатысу кестесі</h2>
-            <p class="card__desc" style="margin:0;">Әр топтың ағымдағы кезеңдегі қатысу көрсеткіштері (әр топта 25 студент).</p>
-          </div>
-          <span id="group-schedule-period" class="badge badge--info">Кезең</span>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Топ</th>
-                <th>Студент саны</th>
-                <th>Аудитория</th>
-                <th>Келгені</th>
-                <th>Кешіккені</th>
-                <th>Белгіленбегені</th>
-                <th>Қатысу үлесі</th>
-              </tr>
-            </thead>
-            <tbody id="group-schedule-tbody"></tbody>
           </table>
         </div>
       </div>
@@ -824,15 +819,10 @@
       if (target === "student" && shouldScroll) {
         const card = document.getElementById("student-register-card");
         if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
-        const searchInput = document.getElementById("student-search");
-        if (searchInput) searchInput.focus();
       }
       if (target === "qr") drawQRCode();
       if (target === "journal") renderJournal();
-      if (target === "schedule") {
-        renderSchedule();
-        renderGroupSchedule();
-      }
+      if (target === "schedule") renderSchedule();
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -859,36 +849,67 @@
 
     document.getElementById("student-search").addEventListener("input", renderStudents);
 
+    function syncSelectedStudentUI() {
+      const nameEl = document.getElementById("selected-name");
+      const metaEl = document.getElementById("selected-meta");
+      const btn = document.getElementById("confirm-attendance");
+
+      if (!selectedStudent) {
+        nameEl.textContent = "—";
+        metaEl.textContent = "ID: — • Топ: —";
+        btn.disabled = true;
+        return;
+      }
+
+      nameEl.textContent = selectedStudent.name;
+      metaEl.textContent = `ID: ${selectedStudent.id} • Топ: ${selectedStudent.group}${openedViaQR ? ` • QR: ${qrToken}` : ""}`;
+      btn.disabled = false;
+    }
+
     function renderStudents() {
       const q = document.getElementById("student-search").value.trim().toLowerCase();
-      const listEl = document.getElementById("student-list");
+      const selectEl = document.getElementById("student-select");
       const filtered = STUDENTS.filter((s) => {
         const matchGroup = selectedStudentGroup === "ALL" || s.group === selectedStudentGroup;
         const matchQuery = !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
         return matchGroup && matchQuery;
       });
 
-      listEl.innerHTML = filtered.map((s) => {
-        const isSel = selectedStudent && selectedStudent.id === s.id;
-        return `
-          <button type="button" class="student-item ${isSel ? "is-selected" : ""}" data-id="${s.id}">
-            <span><strong>${s.name}</strong> <span style="color:var(--muted);font-size:12px;">(${s.id})</span></span>
-            <span class="badge badge--info">${s.group}</span>
-          </button>
-        `;
-      }).join("") || `<div style="padding:16px;text-align:center;color:var(--muted);">Студент табылмады</div>`;
+      if (!filtered.length) {
+        selectEl.innerHTML = `<option value="">Студент табылмады</option>`;
+        selectedStudent = null;
+        syncSelectedStudentUI();
+        return;
+      }
 
-      listEl.querySelectorAll(".student-item").forEach((row) => {
-        row.addEventListener("click", () => {
-          selectedStudent = STUDENTS.find((x) => x.id === row.dataset.id) || null;
-          document.getElementById("selected-name").textContent = selectedStudent ? selectedStudent.name : "—";
-          document.getElementById("selected-meta").textContent = selectedStudent
-            ? `ID: ${selectedStudent.id} • Топ: ${selectedStudent.group}${openedViaQR ? ` • QR: ${qrToken}` : ""}`
-            : "ID: — • Топ: —";
-          document.getElementById("confirm-attendance").disabled = !selectedStudent;
-          renderStudents();
-        });
-      });
+      if (!selectedStudent || !filtered.some((s) => s.id === selectedStudent.id)) {
+        selectedStudent = filtered[0];
+      }
+
+      selectEl.innerHTML = filtered.map((s) =>
+        `<option value="${s.id}" ${s.id === selectedStudent.id ? "selected" : ""}>${s.name} — ${s.group} (${s.id})</option>`
+      ).join("");
+
+      syncSelectedStudentUI();
+    }
+
+    document.getElementById("student-select").addEventListener("change", (e) => {
+      selectedStudent = STUDENTS.find((x) => x.id === e.target.value) || null;
+      syncSelectedStudentUI();
+    });
+
+    function renderRecentRegistered() {
+      const box = document.getElementById("recent-registered-list");
+      if (!attendanceLog.length) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--muted);">Әзірге ешкім тіркелген жоқ</div>`;
+        return;
+      }
+      box.innerHTML = attendanceLog.slice(0, 4).map((r) => `
+        <div class="recent-item">
+          <span><strong>${r.name}</strong> <span style="color:var(--muted);">(${r.group}, ${r.time})</span></span>
+          <span class="badge ${r.status === "Келгені" ? "badge--ok" : "badge--warn"}">${r.status}</span>
+        </div>
+      `).join("");
     }
 
     document.getElementById("confirm-attendance").addEventListener("click", () => {
@@ -909,9 +930,19 @@
       try {
         localStorage.setItem("smartqr_log_v1", JSON.stringify(attendanceLog));
       } catch (_) {}
+
+      const alertBox = document.getElementById("register-success-box");
+      const alertText = document.getElementById("register-success-text");
+      alertBox.classList.add("is-visible");
+      alertText.textContent = `✓ ${selectedStudent.name} (${selectedStudent.group}) журналға «${evalRes.status}» болып тіркелді (${hhmm}).`;
+
       renderJournal();
-      renderGroupSchedule();
-      showToast(`${selectedStudent.name} тіркелді — ${evalRes.status} (${hhmm})`);
+      renderRecentRegistered();
+      showToast(`${selectedStudent.name} журналға қосылды`);
+    });
+
+    document.getElementById("open-journal-btn").addEventListener("click", () => {
+      switchTab("journal", true);
     });
 
     document.querySelectorAll("#journal-group-filters .chip-btn").forEach((btn) => {
@@ -972,8 +1003,9 @@
       try {
         localStorage.removeItem("smartqr_log_v1");
       } catch (_) {}
+      document.getElementById("register-success-box").classList.remove("is-visible");
       renderJournal();
-      renderGroupSchedule();
+      renderRecentRegistered();
       showToast("Журнал тазаланды");
     });
 
@@ -1201,53 +1233,6 @@
       }).join("");
     }
 
-    function renderGroupSchedule() {
-      const hhmm = getCurrentHHMM();
-      const info = evaluateTime(hhmm);
-      document.getElementById("group-schedule-period").textContent = `${info.period} (${hhmm})`;
-
-      const tbody = document.getElementById("group-schedule-tbody");
-      tbody.innerHTML = GROUPS.map((grp) => {
-        const groupStudents = STUDENTS.filter((s) => s.group === grp.code);
-        const total = groupStudents.length;
-        const latestByStudent = new Map();
-
-        attendanceLog
-          .filter((r) => r.group === grp.code)
-          .forEach((r) => {
-            if (!latestByStudent.has(r.id)) {
-              latestByStudent.set(r.id, r.status);
-            }
-          });
-
-        let present = 0;
-        let late = 0;
-        latestByStudent.forEach((st) => {
-          if (st === "Келгені") present += 1;
-          else late += 1;
-        });
-
-        const marked = latestByStudent.size;
-        const absent = Math.max(0, total - marked);
-        const rate = Math.min(100, Math.round((marked / total) * 100));
-
-        return `
-          <tr>
-            <td><strong>${grp.code}</strong></td>
-            <td>${total}</td>
-            <td>${grp.room}</td>
-            <td><span class="badge badge--ok">${present}</span></td>
-            <td><span class="badge badge--warn">${late}</span></td>
-            <td>${absent}</td>
-            <td>
-              <span class="progress-bar"><span class="progress-bar__fill" style="width:${rate}%;"></span></span>
-              <strong>${rate}%</strong>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
     function updateClockAndStatus() {
       const hhmm = getCurrentHHMM();
       const info = evaluateTime(hhmm);
@@ -1262,7 +1247,6 @@
         : `Ағымдағы кезең: <strong>${info.period}</strong> (${hhmm}). Белгілегенде <strong>«${info.status}»</strong> мәртебесі қойылады.`;
 
       renderSchedule();
-      renderGroupSchedule();
     }
 
     (function init() {
@@ -1275,7 +1259,7 @@
           const banner = document.getElementById("qr-entry-banner");
           const bannerText = document.getElementById("qr-entry-text");
           if (banner) banner.classList.add("is-visible");
-          if (bannerText) bannerText.textContent = `QR-код (${qrToken}) арқылы кірдіңіз — тізімнен атыңызды таңдап тіркеліңіз.`;
+          if (bannerText) bannerText.textContent = `QR-код (${qrToken}) арқылы кірдіңіз — атыңызды таңдап тіркеліңіз.`;
           switchTab("student", true);
           showToast(`QR арқылы тіркелу бетіне өттіңіз (${qrToken})`);
         }
@@ -1283,6 +1267,7 @@
 
       renderStudents();
       renderJournal();
+      renderRecentRegistered();
       updateClockAndStatus();
       drawQRCode();
       setInterval(() => {
